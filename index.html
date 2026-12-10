@@ -6,7 +6,7 @@
   <title>SRA Digital — Grow Beyond Limits</title>
   <meta name="description" content="SRA Digital — Branding, Website & Web Development, AI-Powered Ad & Video Creation, Digital Advertising, and Business Automation & AI Solutions." />
 
-  <!-- Google Fonts: Inter + Hind Siliguri for crisp Bengali typography -->
+  <!-- Google Fonts: Inter + Hind Siliguri for crisp Bengali & English typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -44,7 +44,7 @@
   </script>
 
   <style>
-    /* Custom subtle architectural grid & concentric ring inspiration from SRA Digital brand identity */
+    /* Concentric architectural rings inspired by SRA Digital brand identity */
     .hero-rings {
       background-image:
         radial-gradient(circle at 50% 45%, rgba(0, 200, 240, 0.08) 0%, transparent 55%),
@@ -52,7 +52,6 @@
         radial-gradient(circle at 50% 45%, transparent 48%, rgba(0, 200, 240, 0.16) 48.3%, transparent 48.6%);
     }
 
-    /* Highlight animation when jumping to a specific service card */
     @keyframes pulseHighlight {
       0% { box-shadow: 0 0 0 0 rgba(0, 200, 240, 0.65); border-color: #00C8F0; }
       70% { box-shadow: 0 0 0 14px rgba(0, 200, 240, 0); border-color: #00C8F0; }
@@ -62,51 +61,65 @@
       animation: pulseHighlight 1.6s ease-out;
     }
 
-    /* Smooth modal transition */
-    .modal-backdrop {
-      transition: opacity 0.25s ease;
+    /* Smooth Toggle Switch Styling */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #00C8F0;
     }
-    .modal-panel {
-      transition: transform 0.25s ease, opacity 0.25s ease;
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #00C8F0;
+    }
+
+    /* Custom Scrollbar for Modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
   </style>
 </head>
 <body class="bg-white text-[#101828] font-sans antialiased selection:bg-[#00C8F0] selection:text-[#101828]">
 
   <!-- =====================================================================
-       1. STICKY TOP NAVIGATION BAR
+       STICKY GLASSMORPHISM TOP NAVIGATION BAR
   ====================================================================== -->
   <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         
-        <!-- Brand Logo & Wordmark (Recreated 3-bar ascending rounded-pill growth SVG) -->
-        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+        <!-- Brand Logo & Wordmark (3 ascending rounded-pill bars) -->
+        <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
           <div class="w-11 h-11 rounded-xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
             <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SRA Digital Logo">
               <defs>
                 <linearGradient id="sraBar1" x1="15" y1="85" x2="35" y2="48" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#062266" />
-                  <stop offset="100%" stop-color="#0B47B8" />
+                  <stop offset="0%" stop-color="#101828" />
+                  <stop offset="100%" stop-color="#1E3A8A" />
                 </linearGradient>
                 <linearGradient id="sraBar2" x1="40" y1="85" x2="60" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#0066EB" />
-                  <stop offset="100%" stop-color="#0095FF" />
+                  <stop offset="0%" stop-color="#0284C7" />
+                  <stop offset="100%" stop-color="#0EA5E9" />
                 </linearGradient>
                 <linearGradient id="sraBar3" x1="65" y1="85" x2="85" y2="12" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#00A8E8" />
-                  <stop offset="100%" stop-color="#00E5FF" />
+                  <stop offset="0%" stop-color="#00B2D6" />
+                  <stop offset="100%" stop-color="#00C8F0" />
                 </linearGradient>
               </defs>
-              <!-- Bar 1 (Short) -->
               <g transform="rotate(-12 24 67)">
                 <rect x="13" y="48" width="22" height="38" rx="11" fill="url(#sraBar1)" />
               </g>
-              <!-- Bar 2 (Medium) -->
               <g transform="rotate(-12 49 58)">
                 <rect x="38" y="30" width="22" height="56" rx="11" fill="url(#sraBar2)" />
               </g>
-              <!-- Bar 3 (Tall) -->
               <g transform="rotate(-12 74 49)">
                 <rect x="63" y="12" width="22" height="74" rx="11" fill="url(#sraBar3)" />
               </g>
@@ -123,31 +136,39 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="#home" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Home</a>
-          <a href="#services" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Services</a>
-          <a href="#why-us" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Why SRA Digital</a>
-          <a href="#contact" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Contact</a>
+        <nav class="hidden lg:flex items-center gap-7">
+          <a href="#home" onclick="navigateTo('home')" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Home</a>
+          <a href="#services" onclick="navigateTo('home', 'services')" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">5 Core Services</a>
+          <a href="#contact" onclick="navigateTo('home', 'contact')" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Contact</a>
+          <button
+            type="button"
+            onclick="navigateTo('admin')"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8995A7] hover:text-[#101828] transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Admin Dashboard
+          </button>
         </nav>
 
         <!-- Primary CTA + Mobile Toggle -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
           <button
             type="button"
-            onclick="openWebsiteModal('General Inquiry')"
-            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-bold text-sm shadow-cyan-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            onclick="openTokenModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm shadow-cyan-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
             Create Your Own Website
           </button>
 
-          <!-- Mobile Hamburger Menu Button -->
+          <!-- Mobile Hamburger Button -->
           <button
             id="mobile-menu-btn"
             type="button"
             aria-label="Toggle Menu"
-            class="md:hidden p-2.5 rounded-xl border border-slate-200 text-[#101828] hover:bg-slate-50 focus:outline-none">
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-[#101828] hover:bg-slate-50 focus:outline-none">
             <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -160,16 +181,18 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Home</a>
-      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Services</a>
-      <a href="#why-us" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Why SRA Digital</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Contact</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#home" onclick="navigateTo('home'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Home</a>
+      <a href="#services" onclick="navigateTo('home', 'services'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">5 Core Services</a>
+      <a href="#contact" onclick="navigateTo('home', 'contact'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Contact</a>
+      <button type="button" onclick="navigateTo('admin'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-[#8995A7] hover:text-[#101828] hover:bg-slate-50">
+        Admin Dashboard
+      </button>
       <div class="pt-2">
         <button
           type="button"
-          onclick="openWebsiteModal('General Inquiry')"
-          class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#00C8F0] text-[#101828] font-bold text-base shadow-cyan-glow">
+          onclick="closeMobileMenu(); openTokenModal();"
+          class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#00C8F0] text-[#101828] font-extrabold text-base shadow-cyan-glow">
           Create Your Own Website
         </button>
       </div>
@@ -177,826 +200,1426 @@
   </header>
 
   <!-- =====================================================================
-       2. HERO / LANDING SECTION (Clean Pure White + Concentric Rings Aesthetic)
+       VIEW 1: SRA DIGITAL AGENCY LANDING PAGE (#home)
   ====================================================================== -->
-  <section id="home" class="relative overflow-hidden bg-white hero-rings pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-4xl mx-auto text-center">
-        
-        <!-- Brand Logo Emblem + Tagline Badge -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#101828]/5 border border-slate-200/80 mb-7">
-          <span class="w-2 h-2 rounded-full bg-[#00C8F0] animate-ping"></span>
-          <span class="text-xs sm:text-sm font-bold tracking-[0.2em] text-[#101828] uppercase">
-            GROW BEYOND LIMITS
-          </span>
-          <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
-        </div>
-
-        <!-- Primary Headline featuring the Bengali Call-to-Action -->
-        <h1 class="font-bengali text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#101828] leading-[1.22] tracking-tight mb-5">
-          আপনার ব্যবসার উন্নয়নে আজই করুন
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#007BFF] to-[#00C8F0]">স্মার্ট বিনিয়োগ</span>
-        </h1>
-
-        <!-- English Subheadline -->
-        <p class="text-base sm:text-xl text-[#8995A7] font-medium max-w-2xl mx-auto leading-relaxed mb-9">
-          We empower ambitious brands with high-converting <span class="text-[#101828] font-semibold">Websites</span>, memorable <span class="text-[#101828] font-semibold">Branding</span>, <span class="text-[#101828] font-semibold">AI Video Creation</span>, targeted <span class="text-[#101828] font-semibold">Boosting</span>, and <span class="text-[#101828] font-semibold">Message Automation</span>.
-        </p>
-
-        <!-- Primary & Secondary Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <button
-            type="button"
-            onclick="openWebsiteModal('Hero CTA')"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-base shadow-cyan-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
-            <span>Create Your Own Website</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
-
-          <a
-            href="#services"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#101828] hover:bg-[#1D2939] text-white font-semibold text-base transition-all">
-            <span>Explore Our Services</span>
-          </a>
-
-          <a
-            href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20would%20like%20to%20discuss%20growing%20my%20business."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-slate-50 text-[#101828] border border-slate-200 font-semibold text-base transition-all">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span>WhatsApp Us</span>
-          </a>
-        </div>
-
-        <!-- Quick Pill Badges for the 5 Core Services in Short (Matches Cover Banner Aesthetic) -->
-        <div class="pt-4">
-          <p class="text-xs font-semibold uppercase tracking-widest text-[#8995A7] mb-4">
-            Our 5 Core Growth Pillars — Click to Jump
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-            <button
-              type="button"
-              onclick="jumpToService('service-1')"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
-              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-              </svg>
-              <span>1. Branding</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="jumpToService('service-2')"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
-              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
-              </svg>
-              <span>2. Website</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="jumpToService('service-3')"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
-              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span>3. AI Video Creation</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="jumpToService('service-4')"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
-              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-              </svg>
-              <span>4. Boosting</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="jumpToService('service-5')"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
-              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-              </svg>
-              <span>5. Message Automation</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       3. SRA DIGITAL — 5 CORE SERVICES SECTION (Deep Navy Contrast Section)
-  ====================================================================== -->
-  <section id="services" class="py-20 sm:py-28 bg-[#101828] text-white relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-        <div>
-          <span class="inline-block text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase mb-3">
-            SRA Digital — 5 Core Services
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Everything You Need to <span class="text-[#00C8F0]">Grow Beyond Limits</span>
-          </h2>
-        </div>
-
-        <!-- Interactive Filter Tabs -->
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Core Services">
-          <button type="button" data-filter="all" class="service-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#00C8F0] text-[#101828] transition-all cursor-pointer">
-            All Services (5)
-          </button>
-          <button type="button" data-filter="branding" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
-            01. Branding
-          </button>
-          <button type="button" data-filter="web" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
-            02. Website
-          </button>
-          <button type="button" data-filter="video" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
-            03. AI Video
-          </button>
-          <button type="button" data-filter="ads" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
-            04. Boosting
-          </button>
-          <button type="button" data-filter="automation" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
-            05. Automation
-          </button>
-        </div>
-      </div>
-
-      <!-- 5 Core Services Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-        <!-- SERVICE 01: Branding & Identity -->
-        <article id="service-1" data-category="branding" class="service-card group bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-              </div>
-              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">01 / BRANDING</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
-              01. Branding &amp; Identity
-            </h3>
-            <p class="text-sm font-medium text-[#00C8F0] mb-5">
-              Build a memorable brand.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Logo and brand identity</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Brand guidelines</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Business cards and stationery</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Social media brand kits</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Brand strategy</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">Branding</strong></span>
-            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Branding%20%26%20Identity." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
-              Inquire →
-            </a>
-          </div>
-        </article>
-
-        <!-- SERVICE 02: Website & Web Development (Highlighted with Create Your Own Website trigger) -->
-        <article id="service-2" data-category="web" class="service-card group bg-gradient-to-b from-[#1D2939] to-[#162235] border-2 border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-cyan-glow">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0] text-[#101828] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
-                </svg>
-              </div>
-              <span class="text-xs font-extrabold tracking-widest text-[#101828] bg-[#00C8F0] px-3 py-1 rounded-full">02 / WEBSITE</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2">
-              02. Website &amp; Web Development
-            </h3>
-            <p class="text-sm font-medium text-[#00C8F0] mb-5">
-              Establish your digital presence.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-200">
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Business websites</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>E-commerce websites</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Landing pages</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Portfolio websites</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Custom web applications</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Domain and hosting</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-7 pt-5 border-t border-slate-700/80">
-            <button
-              type="button"
-              onclick="openWebsiteModal('Website & Web Development Card')"
-              class="w-full py-3 px-4 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
-              <span>Create Your Own Website</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- SERVICE 03: AI-Powered Ad & Video Creation -->
-        <article id="service-3" data-category="video" class="service-card group bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">03 / AI VIDEO</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
-              03. AI-Powered Ad &amp; Video Creation
-            </h3>
-            <p class="text-sm font-medium text-[#00C8F0] mb-5">
-              Create attention-grabbing promotional content.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>AI-generated advertisement videos</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>AI product commercials</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Promotional reels and shorts</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>AI-generated product visuals</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Motion graphics</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Ad creatives and campaign content</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">AI Video Creation</strong></span>
-            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20AI-Powered%20Ad%20%26%20Video%20Creation." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
-              Inquire →
-            </a>
-          </div>
-        </article>
-
-        <!-- SERVICE 04: Digital Advertising & Campaign Management -->
-        <article id="service-4" data-category="ads" class="service-card group bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">04 / BOOSTING</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
-              04. Digital Advertising &amp; Campaign Management
-            </h3>
-            <p class="text-sm font-medium text-[#00C8F0] mb-5">
-              Reach the right audience and generate results.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Facebook and Instagram Ads</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Google Ads</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>YouTube Ads</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Lead generation campaigns</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Sales and conversion campaigns</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Retargeting and campaign optimization</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">Boosting</strong></span>
-            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Digital%20Advertising%20%26%20Boosting." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
-              Inquire →
-            </a>
-          </div>
-        </article>
-
-        <!-- SERVICE 05: Business Automation & AI Solutions -->
-        <article id="service-5" data-category="automation" class="service-card group md:col-span-2 lg:col-span-2 bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                </svg>
-              </div>
-              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">05 / AUTOMATION</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
-              05. Business Automation &amp; AI Solutions
-            </h3>
-            <p class="text-sm font-medium text-[#00C8F0] mb-5">
-              Make business operations smarter.
-            </p>
-
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>WhatsApp automation</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>AI chatbots</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Customer support automation</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Lead management systems</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>CRM integration</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Workflow automation</span>
-              </li>
-              <li class="flex items-start gap-2.5 sm:col-span-2">
-                <span class="text-[#00C8F0] mt-0.5">✓</span>
-                <span>Automated email and notifications</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">Message Automation</strong></span>
-            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Business%20%26%20Message%20Automation." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
-              Inquire →
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       4. WHY SRA DIGITAL & BENGALI CALL-TO-ACTION BANNER (Pure White Section)
-  ====================================================================== -->
-  <section id="why-us" class="py-20 sm:py-24 bg-white border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase">Why Choose SRA Digital</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#101828] mt-2 mb-4">
-          One Agency. Complete Digital Ecosystem.
-        </h2>
-        <p class="text-[#8995A7] text-base sm:text-lg">
-          Instead of juggling multiple freelancers, SRA Digital connects your brand identity, website, AI-powered ads, and automated messaging into one seamless growth engine.
-        </p>
-      </div>
-
-      <!-- 4 Simple Growth Steps -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">01</div>
-          <h3 class="font-bold text-lg text-[#101828] mb-2">Brand &amp; Web Foundation</h3>
-          <p class="text-sm text-[#8995A7] leading-relaxed">We craft a standout visual identity and launch a fast, conversion-focused website tailored to your goals.</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">02</div>
-          <h3 class="font-bold text-lg text-[#101828] mb-2">AI-Powered Creatives</h3>
-          <p class="text-sm text-[#8995A7] leading-relaxed">Scroll-stopping AI commercials, reels, and product visuals built to maximize attention and lower ad costs.</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">03</div>
-          <h3 class="font-bold text-lg text-[#101828] mb-2">Precision Boosting</h3>
-          <p class="text-sm text-[#8995A7] leading-relaxed">Data-driven campaigns across Facebook, Instagram, Google, and YouTube that turn clicks into customers.</p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">04</div>
-          <h3 class="font-bold text-lg text-[#101828] mb-2">24/7 Smart Automation</h3>
-          <p class="text-sm text-[#8995A7] leading-relaxed">Instant WhatsApp &amp; Messenger AI chatbots that qualify leads, answer questions, and close sales while you sleep.</p>
-        </div>
-      </div>
-
-      <!-- High-Contrast Bengali CTA Banner -->
-      <div class="rounded-3xl bg-[#101828] p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-card">
-        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#00C8F0]/15 blur-2xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-          <div>
-            <span class="inline-block text-xs font-bold tracking-[0.2em] text-[#00C8F0] uppercase mb-2">
-              SRA Digital • Grow Beyond Limits
+  <main id="view-home" class="view-section">
+    
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-white hero-rings pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          
+          <!-- Tagline Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#101828]/5 border border-slate-200/80 mb-7">
+            <span class="w-2 h-2 rounded-full bg-[#00C8F0] animate-ping"></span>
+            <span class="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#101828] uppercase">
+              SRA DIGITAL • GROW BEYOND LIMITS
             </span>
-            <h3 class="font-bengali text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
-              আপনার ব্যবসার উন্নয়নে আজই করুন স্মার্ট বিনিয়োগ
-            </h3>
-            <p class="text-[#8995A7] text-sm sm:text-base max-w-xl">
-              Start building your custom website or launch a full digital growth strategy with our expert team today.
-            </p>
+            <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
           </div>
-          <div class="flex flex-col sm:flex-row items-center gap-3.5 shrink-0">
+
+          <!-- Bengali CTA Headline -->
+          <h1 class="font-bengali text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#101828] leading-[1.22] tracking-tight mb-5">
+            আপনার ব্যবসার উন্নয়নে আজই করুন
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0284C7] to-[#00C8F0]">স্মার্ট বিনিয়োগ</span>
+          </h1>
+
+          <!-- English Brand Subheadline -->
+          <p class="text-base sm:text-xl text-[#8995A7] font-medium max-w-2xl mx-auto leading-relaxed mb-9">
+            Launch a high-converting e-commerce or business website, elevate your brand identity, and automate customer growth with <strong class="text-[#101828]">SRA Digital</strong>.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
             <button
               type="button"
-              onclick="openWebsiteModal('CTA Banner')"
-              class="w-full sm:w-auto px-7 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm sm:text-base shadow-cyan-glow transition-all cursor-pointer">
-              Create Your Own Website
+              onclick="openTokenModal()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-base shadow-cyan-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
+              <span>Create Your Own Website</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
             </button>
+
             <a
-              href="https://wa.me/8801411614563"
+              href="#services"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#101828] hover:bg-[#1D2939] text-white font-semibold text-base transition-all">
+              <span>Explore 5 Core Services</span>
+            </a>
+
+            <a
+              href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20would%20like%20to%20grow%20my%20business."
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base transition-all">
-              Chat on WhatsApp
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-slate-50 text-[#101828] border border-slate-200 font-semibold text-base transition-all">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>WhatsApp Us</span>
             </a>
+          </div>
+
+          <!-- 5 Short Services Clickable Quick-Jump Badges -->
+          <div class="pt-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#8995A7] mb-4">
+              5 Core Growth Pillars — Click to Explore
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              <button type="button" onclick="jumpToService('service-1')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
+                <span>Branding</span>
+              </button>
+              <button type="button" onclick="jumpToService('service-2')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
+                <span>Website</span>
+              </button>
+              <button type="button" onclick="jumpToService('service-3')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
+                <span>AI Video Creation</span>
+              </button>
+              <button type="button" onclick="jumpToService('service-4')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
+                <span>Boosting</span>
+              </button>
+              <button type="button" onclick="jumpToService('service-5')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
+                <span>Message Automation</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 CORE SERVICES SECTION -->
+    <section id="services" class="py-20 sm:py-28 bg-[#101828] text-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase mb-3">
+              SRA Digital — 5 Core Services
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Complete Digital Solutions to <span class="text-[#00C8F0]">Grow Beyond Limits</span>
+            </h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#00C8F0] text-[#101828] transition-all cursor-pointer">All (5)</button>
+            <button type="button" data-filter="branding" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">01. Branding</button>
+            <button type="button" data-filter="web" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">02. Website</button>
+            <button type="button" data-filter="video" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">03. AI Video</button>
+            <button type="button" data-filter="ads" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">04. Boosting</button>
+            <button type="button" data-filter="automation" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">05. Automation</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          
+          <!-- 01. Branding & Identity -->
+          <article id="service-1" data-category="branding" class="service-card bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center font-extrabold">01</div>
+                <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">BRANDING</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-1.5">01. Branding &amp; Identity</h3>
+              <p class="text-sm font-medium text-[#00C8F0] mb-5">Build a memorable brand.</p>
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Logo and brand identity</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Brand guidelines</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Business cards and stationery</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Social media brand kits</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Brand strategy</span></li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-[#8995A7]">Short: <strong class="text-white">Branding</strong></span>
+              <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Branding%20%26%20Identity." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">Inquire →</a>
+            </div>
+          </article>
+
+          <!-- 02. Website & Web Development -->
+          <article id="service-2" data-category="web" class="service-card bg-gradient-to-b from-[#1D2939] to-[#162235] border-2 border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-cyan-glow">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-[#00C8F0] text-[#101828] flex items-center justify-center font-extrabold">02</div>
+                <span class="text-xs font-extrabold tracking-widest text-[#101828] bg-[#00C8F0] px-3 py-1 rounded-full">WEBSITE</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-1.5">02. Website &amp; Web Development</h3>
+              <p class="text-sm font-medium text-[#00C8F0] mb-5">Establish your digital presence.</p>
+              <ul class="space-y-2.5 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Business websites</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>E-commerce websites</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Landing pages</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Portfolio websites</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Custom web applications</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Domain and hosting</span></li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-700/80">
+              <button type="button" onclick="openTokenModal()" class="w-full py-3 px-4 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span>Create Your Own Website</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03. AI-Powered Ad & Video Creation -->
+          <article id="service-3" data-category="video" class="service-card bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center font-extrabold">03</div>
+                <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">AI VIDEO</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-1.5">03. AI-Powered Ad &amp; Video Creation</h3>
+              <p class="text-sm font-medium text-[#00C8F0] mb-5">Create attention-grabbing promotional content.</p>
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>AI-generated advertisement videos</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>AI product commercials</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Promotional reels and shorts</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>AI-generated product visuals</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Motion graphics</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Ad creatives and campaign content</span></li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-[#8995A7]">Short: <strong class="text-white">AI Video Creation</strong></span>
+              <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20AI%20Video%20Creation." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">Inquire →</a>
+            </div>
+          </article>
+
+          <!-- 04. Digital Advertising & Campaign Management -->
+          <article id="service-4" data-category="ads" class="service-card bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center font-extrabold">04</div>
+                <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">BOOSTING</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-1.5">04. Digital Advertising &amp; Campaign Management</h3>
+              <p class="text-sm font-medium text-[#00C8F0] mb-5">Reach the right audience and generate results.</p>
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Facebook and Instagram Ads</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Google Ads</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>YouTube Ads</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Lead generation campaigns</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Sales and conversion campaigns</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Retargeting and campaign optimization</span></li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-[#8995A7]">Short: <strong class="text-white">Boosting</strong></span>
+              <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Boosting%20%26%20Digital%20Ads." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">Inquire →</a>
+            </div>
+          </article>
+
+          <!-- 05. Business Automation & AI Solutions -->
+          <article id="service-5" data-category="automation" class="service-card md:col-span-2 lg:col-span-2 bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center font-extrabold">05</div>
+                <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">AUTOMATION</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-1.5">05. Business Automation &amp; AI Solutions</h3>
+              <p class="text-sm font-medium text-[#00C8F0] mb-5">Make business operations smarter.</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>WhatsApp automation</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>AI chatbots</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Customer support automation</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Lead management systems</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>CRM integration</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00C8F0]">✓</span><span>Workflow automation</span></li>
+                <li class="flex items-start gap-2.5 sm:col-span-2"><span class="text-[#00C8F0]">✓</span><span>Automated email and notifications</span></li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-[#8995A7]">Short: <strong class="text-white">Message Automation</strong></span>
+              <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Message%20Automation." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">Inquire →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & CTA SECTION -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Bengali CTA Banner -->
+        <div class="rounded-3xl bg-[#101828] p-8 sm:p-12 relative overflow-hidden shadow-card mb-16">
+          <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#00C8F0]/15 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+            <div>
+              <span class="inline-block text-xs font-bold tracking-[0.2em] text-[#00C8F0] uppercase mb-2">
+                SRA Digital • Grow Beyond Limits
+              </span>
+              <h3 class="font-bengali text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
+                আপনার ব্যবসার উন্নয়নে আজই করুন স্মার্ট বিনিয়োগ
+              </h3>
+              <p class="text-[#8995A7] text-sm sm:text-base max-w-xl">
+                Already have your Token ID? Start building your website now, or message us on Facebook to get yours.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-3.5 shrink-0">
+              <button type="button" onclick="openTokenModal()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm sm:text-base shadow-cyan-glow transition-all cursor-pointer">
+                Create Your Own Website
+              </button>
+              <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base transition-all">
+                Get Token via Facebook
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <!-- WhatsApp -->
+          <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-4 font-bold">WA</div>
+              <h3 class="text-lg font-bold text-[#101828]">WhatsApp Direct</h3>
+              <p class="text-sm text-[#8995A7] mt-1 mb-3">Instant support &amp; project consultation.</p>
+              <p class="text-base font-extrabold text-[#101828] mb-5">01411614563</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="https://wa.me/8801411614563" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-[#101828] hover:bg-[#1D2939] text-white text-xs font-bold text-center transition-colors">Chat Now</a>
+              <button type="button" onclick="copyText('01411614563', 'WhatsApp number copied!')" class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-semibold cursor-pointer">Copy</button>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center mb-4 font-bold">@</div>
+              <h3 class="text-lg font-bold text-[#101828]">Official Email</h3>
+              <p class="text-sm text-[#8995A7] mt-1 mb-3">Send briefs, inquiries &amp; files.</p>
+              <p class="text-sm font-extrabold text-[#101828] break-all mb-5">mail.sradigital@gmail.com</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="mailto:mail.sradigital@gmail.com" class="flex-1 py-2.5 px-4 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs font-bold text-center transition-colors">Send Email</a>
+              <button type="button" onclick="copyText('mail.sradigital@gmail.com', 'Email copied!')" class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-semibold cursor-pointer">Copy</button>
+            </div>
+          </div>
+
+          <!-- Facebook + Blank IG/YT -->
+          <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center mb-4 font-bold">FB</div>
+              <h3 class="text-lg font-bold text-[#101828]">Social Channels</h3>
+              <p class="text-sm text-[#8995A7] mt-1 mb-3">Complete payment on Facebook for Token ID.</p>
+              <p class="text-sm font-bold text-[#101828] mb-5">facebook.com/sradigital</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold text-center transition-colors">Facebook Page</a>
+              <!-- Blank Instagram Slot -->
+              <a href="#" onclick="showToast('Instagram link coming soon!'); return false;" aria-label="Instagram Coming Soon" title="Instagram (Coming Soon)" class="p-2.5 rounded-xl bg-white border border-dashed border-slate-300 text-[#8995A7] hover:text-[#101828]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <!-- Blank YouTube Slot -->
+              <a href="#" onclick="showToast('YouTube link coming soon!'); return false;" aria-label="YouTube Coming Soon" title="YouTube (Coming Soon)" class="p-2.5 rounded-xl bg-white border border-dashed border-slate-300 text-[#8995A7] hover:text-[#101828]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- =====================================================================
-       5. CONTACT & SOCIAL SECTION
+       VIEW 2: CLIENT WEBSITE INTAKE FORM PAGE (#create-website)
   ====================================================================== -->
-  <section id="contact" class="py-20 bg-slate-50/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase">Get In Touch</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#101828] mt-2 mb-3">
-          Let’s Build Something Extraordinary
-        </h2>
-        <p class="text-[#8995A7] text-base">
-          Reach out directly via WhatsApp, Email, or Facebook—or launch our website builder form to get started right away.
-        </p>
-      </div>
-
-      <!-- Direct Contact Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-14">
-        
-        <!-- WhatsApp Card -->
-        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+  <section id="view-create-website" class="view-section hidden min-h-screen bg-slate-50 pb-24">
+    
+    <!-- Top Context Bar -->
+    <div class="bg-[#101828] text-white border-b border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold text-[#101828]">WhatsApp Direct</h3>
-            <p class="text-sm text-[#8995A7] mt-1 mb-4">Fastest response for consultations &amp; quotes.</p>
-            <p class="text-base font-extrabold text-[#101828] tracking-wide mb-5">01411614563</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <a href="https://wa.me/8801411614563" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-[#101828] hover:bg-[#1D2939] text-white text-xs font-bold text-center transition-colors">
-              Message Now
-            </a>
-            <button type="button" onclick="copyText('01411614563', 'WhatsApp number copied!')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-semibold transition-colors cursor-pointer" title="Copy Number">
-              Copy
+            <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00C8F0] hover:underline mb-2 cursor-pointer">
+              ← Back to SRA Digital Home
             </button>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Website Onboarding &amp; Setup Form</h1>
+            <p class="text-sm text-[#8995A7] mt-1">Complete the mandatory details below. Expand optional sections if you’d like to provide more customization.</p>
           </div>
-        </div>
-
-        <!-- Email Card -->
-        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
+          <div class="shrink-0 bg-[#1D2939] border border-[#00C8F0]/40 rounded-2xl px-4 py-3">
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-[#8995A7]">Verified Token ID</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="active-token-badge" class="font-mono text-sm font-extrabold text-[#00C8F0]">SRA-VERIFIED</span>
             </div>
-            <h3 class="text-lg font-bold text-[#101828]">Official Email</h3>
-            <p class="text-sm text-[#8995A7] mt-1 mb-4">Send project briefs, RFPs, or partnership inquiries.</p>
-            <p class="text-sm font-extrabold text-[#101828] break-all mb-5">mail.sradigital@gmail.com</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <a href="mailto:mail.sradigital@gmail.com" class="flex-1 py-2.5 px-4 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs font-bold text-center transition-colors">
-              Send Email
-            </a>
-            <button type="button" onclick="copyText('mail.sradigital@gmail.com', 'Email address copied!')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-semibold transition-colors cursor-pointer" title="Copy Email">
-              Copy
-            </button>
           </div>
         </div>
 
-        <!-- Facebook & Social Channels Card -->
-        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold text-[#101828]">Social Communities</h3>
-            <p class="text-sm text-[#8995A7] mt-1 mb-4">Follow our latest campaigns, reels &amp; case studies.</p>
-            <p class="text-sm font-bold text-[#101828] mb-5">facebook.com/sradigital</p>
+        <!-- Step / Completeness Progress Indicator -->
+        <div class="mt-6 pt-5 border-t border-slate-800">
+          <div class="flex items-center justify-between text-xs font-semibold mb-2">
+            <span class="text-slate-300">Mandatory Requirements Progress</span>
+            <span id="mandatory-progress-text" class="text-[#00C8F0]">0 / 6 Completed</span>
           </div>
-          <div class="flex items-center gap-2.5">
-            <!-- Active Facebook Link -->
-            <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold text-center transition-colors">
-              Visit Facebook
-            </a>
-            <!-- Instagram Blank Placeholder Icon (Ready for link later) -->
-            <a href="#" onclick="showToast('Instagram link will be added soon!'); return false;" aria-label="Instagram (Coming Soon)" title="Instagram — Coming Soon" class="p-2.5 rounded-xl border border-dashed border-slate-300 text-[#8995A7] hover:text-[#101828] hover:border-[#00C8F0] transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <!-- YouTube Blank Placeholder Icon (Ready for link later) -->
-            <a href="#" onclick="showToast('YouTube channel link will be added soon!'); return false;" aria-label="YouTube (Coming Soon)" title="YouTube — Coming Soon" class="p-2.5 rounded-xl border border-dashed border-slate-300 text-[#8995A7] hover:text-[#101828] hover:border-[#00C8F0] transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"></path>
-                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-              </svg>
-            </a>
+          <div class="w-full h-2 rounded-full bg-[#1D2939] overflow-hidden">
+            <div id="mandatory-progress-bar" class="h-full bg-[#00C8F0] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-
       </div>
     </div>
-  </section>
 
-  <!-- =====================================================================
-       6. FOOTER
-  ====================================================================== -->
-  <footer class="bg-[#101828] text-white pt-14 pb-10 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-800">
+    <!-- Intake Form Container -->
+    <div id="intake-form-wrapper" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <form id="client-intake-form" onsubmit="submitWebsiteForm(event)" novalidate class="space-y-8">
         
-        <!-- Footer Brand Identity -->
-        <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center">
-            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="rotate(-12 24 67)"><rect x="13" y="48" width="22" height="38" rx="11" fill="#0B47B8" /></g>
-              <g transform="rotate(-12 49 58)"><rect x="38" y="30" width="22" height="56" rx="11" fill="#0088FF" /></g>
-              <g transform="rotate(-12 74 49)"><rect x="63" y="12" width="22" height="74" rx="11" fill="#00C8F0" /></g>
-            </svg>
+        <!-- ===============================================================
+             SECTION 1: 1. MANDATORY REQUIREMENTS (Always Visible & Masked/Required)
+        ================================================================ -->
+        <div class="bg-white rounded-3xl border-2 border-[#00C8F0]/50 shadow-card overflow-hidden">
+          <div class="bg-[#101828] px-6 sm:px-8 py-5 flex items-center justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#00C8F0] text-[#101828] text-[11px] font-extrabold uppercase tracking-wider mb-1">
+                Required • Step 1
+              </span>
+              <h2 class="text-xl font-extrabold text-white">1. Mandatory Requirements</h2>
+              <p class="text-xs text-[#8995A7] mt-0.5">These six requirements must be completed by every client.</p>
+            </div>
+            <span class="hidden sm:inline-block text-xs font-bold text-[#00C8F0]">* Required Fields</span>
           </div>
-          <div>
-            <span class="text-xl font-extrabold tracking-tight text-white">SRA <span class="text-[#00C8F0]">Digital</span></span>
-            <p class="text-xs tracking-[0.22em] text-[#8995A7] uppercase mt-0.5">Grow Beyond Limits</p>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            
+            <!-- 1. Business / Store Name -->
+            <div>
+              <label for="m-business-name" class="block text-sm font-bold text-[#101828] mb-1.5">
+                1. Business / Store Name <span class="text-rose-500">*</span>
+              </label>
+              <input
+                id="m-business-name"
+                type="text"
+                required
+                oninput="updateMandatoryProgress()"
+                placeholder="Enter your official business or online store name"
+                class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
+            </div>
+
+            <!-- 2. Business Category (Select from our 5 available categories) -->
+            <div>
+              <label for="m-business-category" class="block text-sm font-bold text-[#101828] mb-1.5">
+                2. Business Category — Select from our 5 available categories <span class="text-rose-500">*</span>
+              </label>
+              <select
+                id="m-business-category"
+                required
+                onchange="updateMandatoryProgress()"
+                class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm bg-white">
+                <option value="">-- Select a Business Category --</option>
+                <option value="Fashion, Clothing & Lifestyle">1. Fashion, Clothing &amp; Lifestyle</option>
+                <option value="Electronics, Gadgets & Accessories">2. Electronics, Gadgets &amp; Accessories</option>
+                <option value="Health, Beauty & Cosmetics">3. Health, Beauty &amp; Cosmetics</option>
+                <option value="Food, Grocery & Organic Products">4. Food, Grocery &amp; Organic Products</option>
+                <option value="Home Decor, Furniture & General Retail">5. Home Decor, Furniture &amp; General Retail</option>
+              </select>
+            </div>
+
+            <!-- 3. Business Logo (Upload existing logo OR Request SRA Digital to generate one) -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <label class="block text-sm font-bold text-[#101828] mb-3">
+                3. Business Logo — Upload an existing logo or request us to generate one <span class="text-rose-500">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                  <input type="radio" name="logo-option" value="upload" checked onchange="toggleLogoOption()" class="w-4 h-4 text-[#00C8F0]" />
+                  <div>
+                    <span class="block text-sm font-bold text-[#101828]">Upload Existing Logo</span>
+                    <span class="block text-xs text-[#8995A7]">PNG, JPG, SVG or WebP</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                  <input type="radio" name="logo-option" value="generate" onchange="toggleLogoOption()" class="w-4 h-4 text-[#00C8F0]" />
+                  <div>
+                    <span class="block text-sm font-bold text-[#101828]">Request SRA Digital to Generate One</span>
+                    <span class="block text-xs text-[#8995A7]">Custom brand logo design</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Upload Logo Panel -->
+              <div id="logo-upload-panel" class="space-y-3">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <input
+                    id="m-logo-file"
+                    type="file"
+                    accept="image/*"
+                    onchange="handleLogoFileUpload(event)"
+                    class="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#101828] file:text-white hover:file:bg-[#1D2939] cursor-pointer" />
+                  <img id="logo-preview-img" src="" alt="Logo Preview" class="hidden w-16 h-16 object-contain rounded-xl border border-slate-200 bg-white p-1 shrink-0" />
+                </div>
+                <input
+                  id="m-logo-url"
+                  type="url"
+                  oninput="updateMandatoryProgress()"
+                  placeholder="Or paste direct Logo URL (Google Drive / Postimg / Website link)"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+
+              <!-- Generate Logo Panel -->
+              <div id="logo-generate-panel" class="hidden">
+                <input
+                  id="m-logo-generate-notes"
+                  type="text"
+                  oninput="updateMandatoryProgress()"
+                  placeholder="Optional: Describe your preferred logo style, icon idea, or colors..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+            </div>
+
+            <!-- 4. Business Email or Phone Number (At least one is mandatory) -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <label class="block text-sm font-bold text-[#101828] mb-1">
+                4. Business Email or Phone Number — At least one is mandatory <span class="text-rose-500">*</span>
+              </label>
+              <p class="text-xs text-[#8995A7] mb-3">Provide your official business email, phone number, or both.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="m-business-email" class="block text-xs font-semibold text-[#101828] mb-1">Business Email</label>
+                  <input
+                    id="m-business-email"
+                    type="email"
+                    oninput="updateMandatoryProgress()"
+                    placeholder="e.g. info@yourbrand.com"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label for="m-business-phone" class="block text-xs font-semibold text-[#101828] mb-1">Business Phone Number</label>
+                  <input
+                    id="m-business-phone"
+                    type="tel"
+                    oninput="updateMandatoryProgress()"
+                    placeholder="e.g. 017XXXXXXXX"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. bKash / Nagad Payment Details (At least one payment method is mandatory) -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <label class="block text-sm font-bold text-[#101828] mb-1">
+                5. bKash / Nagad Payment Details — At least one payment method is mandatory <span class="text-rose-500">*</span>
+              </label>
+              <p class="text-xs text-[#8995A7] mb-3">Enter your bKash and/or Nagad number along with account type (Personal / Merchant / Agent).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- bKash -->
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-pink-50 text-pink-600 text-xs font-extrabold">bKash Details</span>
+                  <input
+                    id="m-bkash-number"
+                    type="tel"
+                    oninput="updateMandatoryProgress()"
+                    placeholder="bKash Number (01XXXXXXXXX)"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm outline-none focus:border-[#00C8F0]" />
+                  <select id="m-bkash-type" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm bg-white outline-none focus:border-[#00C8F0]">
+                    <option value="Personal">Personal Account</option>
+                    <option value="Merchant">Merchant Account</option>
+                    <option value="Agent">Agent Account</option>
+                  </select>
+                </div>
+
+                <!-- Nagad -->
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-600 text-xs font-extrabold">Nagad Details</span>
+                  <input
+                    id="m-nagad-number"
+                    type="tel"
+                    oninput="updateMandatoryProgress()"
+                    placeholder="Nagad Number (01XXXXXXXXX)"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm outline-none focus:border-[#00C8F0]" />
+                  <select id="m-nagad-type" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm bg-white outline-none focus:border-[#00C8F0]">
+                    <option value="Personal">Personal Account</option>
+                    <option value="Merchant">Merchant Account</option>
+                    <option value="Agent">Agent Account</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Delivery Charges (Inside Dhaka & Outside Dhaka) -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <label class="block text-sm font-bold text-[#101828] mb-1">
+                6. Delivery Charges — Must specify delivery charges for both zones <span class="text-rose-500">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                <div>
+                  <label for="m-delivery-inside" class="block text-xs font-bold text-[#101828] mb-1">Inside Dhaka (BDT ৳) <span class="text-rose-500">*</span></label>
+                  <input
+                    id="m-delivery-inside"
+                    type="number"
+                    min="0"
+                    required
+                    oninput="updateMandatoryProgress()"
+                    placeholder="e.g. 60"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label for="m-delivery-outside" class="block text-xs font-bold text-[#101828] mb-1">Outside Dhaka (BDT ৳) <span class="text-rose-500">*</span></label>
+                  <input
+                    id="m-delivery-outside"
+                    type="number"
+                    min="0"
+                    required
+                    oninput="updateMandatoryProgress()"
+                    placeholder="e.g. 120"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
-        <!-- Quick Links -->
-        <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-[#8995A7]">
-          <a href="#home" class="hover:text-[#00C8F0] transition-colors">Home</a>
-          <a href="#services" class="hover:text-[#00C8F0] transition-colors">Services</a>
-          <a href="#why-us" class="hover:text-[#00C8F0] transition-colors">Why Us</a>
-          <a href="#contact" class="hover:text-[#00C8F0] transition-colors">Contact</a>
-          <button type="button" onclick="openWebsiteModal('Footer CTA')" class="text-[#00C8F0] font-bold hover:underline cursor-pointer">
-            Create Your Own Website
+        <!-- ===============================================================
+             SECTION 2: 2. RECOMMENDED REQUIREMENTS (Expandable Toggle Card)
+        ================================================================ -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-50 text-[#0284C7] text-[11px] font-extrabold uppercase tracking-wider">Optional • Step 2</span>
+                <span class="text-xs font-semibold text-[#8995A7]">Recommended</span>
+              </div>
+              <h2 class="text-xl font-extrabold text-[#101828]">2. Recommended Requirements</h2>
+              <p class="text-xs sm:text-sm text-[#8995A7] mt-0.5">Providing these details will help us build a more complete and effective website.</p>
+            </div>
+            <button
+              type="button"
+              id="toggle-recommended-btn"
+              onclick="toggleOptionalSection('recommended-body', 'toggle-recommended-btn')"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#101828] hover:bg-[#1D2939] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              <span>+ I want to fill Recommended Details</span>
+            </button>
+          </div>
+
+          <div id="recommended-body" class="hidden border-t border-slate-100 p-6 sm:p-8 space-y-8 bg-slate-50/50">
+            
+            <!-- Business Information -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Business Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Business Category Details</label>
+                  <input id="r-category-details" type="text" placeholder="e.g. Men's & Women's panjabi, sharee, and imported watches" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Facebook Page Link</label>
+                  <input id="r-facebook" type="url" placeholder="https://facebook.com/yourpage" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Instagram Link</label>
+                  <input id="r-instagram" type="url" placeholder="https://instagram.com/yourhandle" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Other Social Media Links (YouTube, TikTok, etc.)</label>
+                  <input id="r-other-social" type="text" placeholder="YouTube channel, TikTok profile, LinkedIn, etc." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Branding & Identity -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Branding &amp; Identity</h3>
+              <div>
+                <label class="block text-xs font-bold text-[#101828] mb-2">Brand Colours — Select from our available colour combinations</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="brand-color-swatches">
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                    <input type="radio" name="r-brand-colors" value="Deep Navy & Electric Cyan (#101828 + #00C8F0)" class="text-[#00C8F0]" />
+                    <span class="flex -space-x-1"><span class="w-5 h-5 rounded-full bg-[#101828] border border-white"></span><span class="w-5 h-5 rounded-full bg-[#00C8F0] border border-white"></span></span>
+                    <span class="text-xs font-bold text-[#101828]">Navy &amp; Cyan</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                    <input type="radio" name="r-brand-colors" value="Royal Blue & Gold (#1E3A8A + #F59E0B)" class="text-[#00C8F0]" />
+                    <span class="flex -space-x-1"><span class="w-5 h-5 rounded-full bg-blue-900 border border-white"></span><span class="w-5 h-5 rounded-full bg-amber-500 border border-white"></span></span>
+                    <span class="text-xs font-bold text-[#101828]">Royal &amp; Gold</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                    <input type="radio" name="r-brand-colors" value="Emerald Green & Cream (#065F46 + #FEF3C7)" class="text-[#00C8F0]" />
+                    <span class="flex -space-x-1"><span class="w-5 h-5 rounded-full bg-emerald-800 border border-white"></span><span class="w-5 h-5 rounded-full bg-amber-100 border border-slate-300"></span></span>
+                    <span class="text-xs font-bold text-[#101828]">Emerald &amp; Cream</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                    <input type="radio" name="r-brand-colors" value="Luxury Black & Rose Gold (#0F172A + #FB7185)" class="text-[#00C8F0]" />
+                    <span class="flex -space-x-1"><span class="w-5 h-5 rounded-full bg-slate-900 border border-white"></span><span class="w-5 h-5 rounded-full bg-rose-400 border border-white"></span></span>
+                    <span class="text-xs font-bold text-[#101828]">Black &amp; Rose</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                    <input type="radio" name="r-brand-colors" value="Crimson Red & Pure White (#DC2626 + #FFFFFF)" class="text-[#00C8F0]" />
+                    <span class="flex -space-x-1"><span class="w-5 h-5 rounded-full bg-red-600 border border-white"></span><span class="w-5 h-5 rounded-full bg-white border border-slate-300"></span></span>
+                    <span class="text-xs font-bold text-[#101828]">Crimson &amp; White</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#00C8F0]">
+                    <input type="radio" name="r-brand-colors" value="Custom Brand Colours" class="text-[#00C8F0]" />
+                    <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-500 via-pink-500 to-cyan-400"></span>
+                    <span class="text-xs font-bold text-[#101828]">Custom / Match Logo</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#101828] mb-1">Brand Slogan / Tagline</label>
+                <input id="r-slogan" type="text" placeholder="e.g. Quality Fashion Delivered Nationwide" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+            </div>
+
+            <!-- Contact, Product, Order & Admin Settings -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#101828] mb-1">Contact Information — WhatsApp Number</label>
+                <input id="r-whatsapp" type="tel" placeholder="e.g. 017XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#101828] mb-1">Product Information — Product Categories</label>
+                <input id="r-product-categories" type="text" placeholder="e.g. T-Shirts, Hoodies, Sneakers, Watches" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#101828] mb-1">Shopping &amp; Order Settings — Cash on Delivery Availability</label>
+                <select id="r-cod-available" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]">
+                  <option value="Yes (Full Cash on Delivery)">Yes (Full Cash on Delivery)</option>
+                  <option value="Partial (Delivery Charge Advance Only)">Partial (Delivery Charge Advance Only)</option>
+                  <option value="No (Advance Payment Only)">No (Advance Payment Only)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#101828] mb-1">Admin Account — Admin Email</label>
+                <input id="r-admin-email" type="email" placeholder="If not provided, business email will be used" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             SECTION 3: 3. GOOD TO PROVIDE (Expandable Toggle Card)
+        ================================================================ -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[#101828] text-[11px] font-extrabold uppercase tracking-wider">Optional • Step 3</span>
+                <span class="text-xs font-semibold text-[#8995A7]">Advanced Customization</span>
+              </div>
+              <h2 class="text-xl font-extrabold text-[#101828]">3. Good to Provide</h2>
+              <p class="text-xs sm:text-sm text-[#8995A7] mt-0.5">These details will help us personalize the website and improve the customer experience.</p>
+            </div>
+            <button
+              type="button"
+              id="toggle-good-btn"
+              onclick="toggleOptionalSection('good-to-provide-body', 'toggle-good-btn')"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border-2 border-[#101828] text-[#101828] hover:bg-[#101828] hover:text-white text-xs sm:text-sm font-bold transition-all cursor-pointer">
+              <span>+ I want to provide Advanced Details</span>
+            </button>
+          </div>
+
+          <div id="good-to-provide-body" class="hidden border-t border-slate-100 p-6 sm:p-8 space-y-8 bg-slate-50/50">
+            
+            <!-- A. Business Information -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Business Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Short Business Description</label>
+                  <textarea id="g-short-desc" rows="2" placeholder="Briefly describe what your store sells and your mission..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Business Address</label>
+                  <textarea id="g-business-address" rows="2" placeholder="House, Road, Area, City (e.g. Dhanmondi, Dhaka)" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- B. Branding & Identity -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Branding &amp; Identity</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Preferred Fonts</label>
+                  <input id="g-preferred-fonts" type="text" placeholder="e.g. Poppins, Inter, Hind Siliguri, Modern Sans" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Reference Websites (Design Inspiration)</label>
+                  <input id="g-reference-websites" type="text" placeholder="Paste links to websites whose design you like" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- C. Website Content -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Website Content</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Hero Banner Image (Link or Drive Folder)</label>
+                  <input id="g-hero-image" type="text" placeholder="Link to your main homepage banner image" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Hero Banner Heading</label>
+                  <input id="g-hero-heading" type="text" placeholder="Main headline on your homepage banner" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Hero Banner Description</label>
+                  <input id="g-hero-desc" type="text" placeholder="Short subtitle text under your main banner heading" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Promotional Banners</label>
+                  <input id="g-promo-banners" type="text" placeholder="Details or links for offer/discount banners" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Why Choose Us (Your Business Advantages)</label>
+                  <input id="g-why-choose-us" type="text" placeholder="e.g. 100% Authentic, Fast Delivery, Easy Return" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">About Us Description</label>
+                  <textarea id="g-about-us" rows="2" placeholder="Your brand story for the About Us page..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Store Policies (Privacy, Terms, Shipping)</label>
+                  <textarea id="g-store-policies" rows="2" placeholder="Any specific store policies you want displayed..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- D. Contact Information -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Contact Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Customer Support Number</label>
+                  <input id="g-support-number" type="tel" placeholder="Hotline or customer care phone number" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Google Maps Location</label>
+                  <input id="g-google-maps" type="text" placeholder="Google Maps link to your physical shop/office" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- E. Product Information (All 9 Requested Fields) -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Product Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Product Names</label>
+                  <input id="g-product-names" type="text" placeholder="List product names or Google Sheet link" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Product Images (Drive / Folder Link)</label>
+                  <input id="g-product-images" type="text" placeholder="Google Drive / Dropbox link with product photos" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Product Descriptions</label>
+                  <input id="g-product-descriptions" type="text" placeholder="Key specs, materials, or description notes" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Product Prices</label>
+                  <input id="g-product-prices" type="text" placeholder="e.g. 990 BDT - 2,490 BDT" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Discounted Prices (if applicable)</label>
+                  <input id="g-discounted-prices" type="text" placeholder="e.g. 20% off or offer prices" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Available Sizes (if applicable)</label>
+                  <input id="g-available-sizes" type="text" placeholder="e.g. S, M, L, XL, XXL or 40-44" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Available Colours</label>
+                  <input id="g-available-colours" type="text" placeholder="e.g. Black, Navy, White, Olive" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Product Variants</label>
+                  <input id="g-product-variants" type="text" placeholder="e.g. Weight (500g/1kg), Storage, Fabric type" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Stock Quantities</label>
+                  <input id="g-stock-quantities" type="text" placeholder="e.g. 50 pcs per item or unlimited" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- F. Shopping & Order Settings -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Shopping &amp; Order Settings</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Free Delivery Conditions</label>
+                  <input id="g-free-delivery" type="text" placeholder="e.g. Free delivery on orders over 2,000 BDT" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Minimum Order Amount</label>
+                  <input id="g-min-order" type="text" placeholder="e.g. 300 BDT or None" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Return &amp; Exchange Policy</label>
+                  <input id="g-return-policy" type="text" placeholder="e.g. 3-day exchange if damaged/wrong size" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- G. Website Preferences -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Website Preferences</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Preferred Website Layout</label>
+                  <input id="g-website-layout" type="text" placeholder="e.g. Minimal Grid, Bold Modern, Classic Store" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Preferred Colour Combination</label>
+                  <input id="g-pref-color-combo" type="text" placeholder="Any specific hex codes or theme preference" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Homepage Banner Preferences</label>
+                  <input id="g-banner-pref" type="text" placeholder="e.g. Full-width slider, Static hero, Video banner" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Homepage Sections</label>
+                  <input id="g-homepage-sections" type="text" placeholder="e.g. Featured, New Arrivals, Reviews, Flash Sale" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Product Display Preferences</label>
+                  <input id="g-product-display" type="text" placeholder="e.g. 4-column grid, Quick-Order button" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Special Features Requested</label>
+                  <input id="g-special-features" type="text" placeholder="e.g. FB Pixel, WhatsApp Order Button, Live Chat" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- H. Domain & Hosting -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Domain &amp; Hosting</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Existing Domain (if any)</label>
+                  <input id="g-existing-domain" type="text" placeholder="e.g. www.yourbrand.com (or write 'Need new domain')" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Existing Hosting (if any)</label>
+                  <input id="g-existing-hosting" type="text" placeholder="e.g. Namecheap, Hostinger, or 'Need hosting'" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- I. Admin Account -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-2">Admin Account Details</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Admin's Full Name</label>
+                  <input id="g-admin-name" type="text" placeholder="Full name of primary store owner/admin" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Admin Phone Number</label>
+                  <input id="g-admin-phone" type="tel" placeholder="Primary admin phone number" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Preferred Login Email</label>
+                  <input id="g-preferred-login-email" type="email" placeholder="Email for dashboard login" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#101828] mb-1">Additional Staff Accounts (optional)</label>
+                  <input id="g-staff-accounts" type="text" placeholder="Names/emails of staff needing dashboard access" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#00C8F0]" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Validation Error Alert Box -->
+        <div id="form-error-box" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700 font-medium"></div>
+
+        <!-- Submit Action Bar -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-card">
+          <div>
+            <h4 class="font-bold text-[#101828]">Ready to submit your website specifications?</h4>
+            <p class="text-xs text-[#8995A7] mt-0.5">Your data will be saved securely to SRA Digital’s Supabase database.</p>
+          </div>
+          <button
+            id="submit-intake-btn"
+            type="submit"
+            class="w-full sm:w-auto px-8 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-base shadow-cyan-glow transition-all cursor-pointer">
+            Submit Website Details →
           </button>
         </div>
 
-        <!-- Social Icons Bar (Facebook Active + Blank Instagram & YouTube Slots) -->
-        <div class="flex items-center gap-3">
-          <!-- Facebook -->
-          <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" aria-label="SRA Digital Facebook" class="w-10 h-10 rounded-full bg-[#1D2939] hover:bg-[#00C8F0] hover:text-[#101828] text-white flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-            </svg>
+      </form>
+    </div>
+
+    <!-- Submission Success Receipt Screen (Shown after successful submission) -->
+    <div id="submission-success-card" class="hidden max-w-2xl mx-auto px-4 mt-12">
+      <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center shadow-card space-y-5">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl font-extrabold">
+          ✓
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#00C8F0]/15 text-[#0284C7] text-xs font-extrabold uppercase tracking-wider">
+          Submission Confirmed
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#101828]">
+          Your Website Brief Has Been Received!
+        </h2>
+        <p class="text-sm text-[#8995A7] leading-relaxed">
+          Thank you for trusting <strong class="text-[#101828]">SRA Digital</strong>. Our web development team has received your requirements and will contact you shortly on WhatsApp/Email.
+        </p>
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left space-y-1.5 text-xs">
+          <p><strong class="text-[#101828]">Token Used:</strong> <span id="receipt-token" class="font-mono text-[#0284C7] font-bold"></span></p>
+          <p><strong class="text-[#101828]">Business Name:</strong> <span id="receipt-business"></span></p>
+          <p><strong class="text-[#101828]">Category:</strong> <span id="receipt-category"></span></p>
+        </div>
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20just%20submitted%20my%20website%20form." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#00C8F0] text-[#101828] font-extrabold text-sm shadow-cyan-glow">
+            Notify Us on WhatsApp
           </a>
-          <!-- Instagram (Blank placeholder icon to add URL later) -->
-          <a href="#" onclick="showToast('Instagram link coming soon!'); return false;" aria-label="Instagram Placeholder" title="Instagram (Link to be added)" class="w-10 h-10 rounded-full bg-[#1D2939]/60 border border-dashed border-slate-700 text-[#8995A7] hover:text-white flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          <!-- YouTube (Blank placeholder icon to add URL later) -->
-          <a href="#" onclick="showToast('YouTube link coming soon!'); return false;" aria-label="YouTube Placeholder" title="YouTube (Link to be added)" class="w-10 h-10 rounded-full bg-[#1D2939]/60 border border-dashed border-slate-700 text-[#8995A7] hover:text-white flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"></path>
-              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-            </svg>
-          </a>
+          <button type="button" onclick="navigateTo('home')" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#101828] text-white font-semibold text-sm cursor-pointer">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: ADMIN DASHBOARD PAGE (#admin)
+  ====================================================================== -->
+  <section id="view-admin" class="view-section hidden min-h-screen bg-slate-50 pb-24">
+    
+    <!-- Admin Login Gate (Simple PIN Unlock) -->
+    <div id="admin-login-gate" class="max-w-md mx-auto px-4 pt-16 sm:pt-24">
+      <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-card text-center space-y-5">
+        <div class="w-14 h-14 rounded-2xl bg-[#101828] text-[#00C8F0] mx-auto flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.2em] text-[#00C8F0] uppercase">SRA Digital Control Center</span>
+          <h2 class="text-2xl font-extrabold text-[#101828] mt-1">Admin Dashboard Access</h2>
+          <p class="text-xs text-[#8995A7] mt-1">Enter your admin passcode to manage Token IDs and inspect client submissions.</p>
+        </div>
+
+        <form onsubmit="unlockAdminDashboard(event)" class="space-y-4 text-left">
+          <div>
+            <label for="admin-passcode-input" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Admin Passcode</label>
+            <input
+              id="admin-passcode-input"
+              type="password"
+              required
+              placeholder="Enter passcode"
+              class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-[#00C8F0] outline-none text-sm" />
+            <p class="text-[11px] text-[#8995A7] mt-1.5">Default passcode: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-[#101828] font-mono">sra2026</code></p>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#101828] hover:bg-[#1D2939] text-white font-bold text-sm transition-colors cursor-pointer">
+            Unlock Dashboard →
+          </button>
+        </form>
+
+        <button type="button" onclick="navigateTo('home')" class="text-xs font-semibold text-[#8995A7] hover:text-[#101828] cursor-pointer">
+          ← Return to Public Website
+        </button>
+      </div>
+    </div>
+
+    <!-- Unlocked Admin Workspace -->
+    <div id="admin-workspace" class="hidden">
+      
+      <!-- Admin Header -->
+      <div class="bg-[#101828] text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#00C8F0] text-[#101828] text-[10px] font-extrabold uppercase tracking-wider">Admin Portal</span>
+                <span id="supabase-status-pill" class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Supabase Connected
+                </span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold">SRA Digital Management Dashboard</h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="refreshAdminData()" class="px-4 py-2.5 rounded-xl bg-[#1D2939] hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 cursor-pointer">
+                ↻ Refresh Data
+              </button>
+              <button type="button" onclick="lockAdminDashboard()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-xs font-bold text-rose-300 border border-rose-500/30 cursor-pointer">
+                Lock Portal
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 mt-7 pt-5 border-t border-slate-800">
+            <button type="button" onclick="switchAdminTab('tokens')" id="tab-btn-tokens" class="admin-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#00C8F0] text-[#101828] cursor-pointer">
+              1. Token ID Manager
+            </button>
+            <button type="button" onclick="switchAdminTab('submissions')" id="tab-btn-submissions" class="admin-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white cursor-pointer">
+              2. Website Form Submissions
+            </button>
+            <button type="button" onclick="switchAdminTab('sql')" id="tab-btn-sql" class="admin-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white cursor-pointer">
+              3. Supabase SQL Schema
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8995A7]">
+      <!-- Admin Content Area -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        
+        <!-- TAB 1: TOKEN ID MANAGER -->
+        <div id="admin-tab-tokens" class="space-y-6">
+          
+          <!-- Create New Token Card -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="text-lg font-extrabold text-[#101828] mb-1">Generate or Add New Client Token ID</h2>
+            <p class="text-xs text-[#8995A7] mb-5">Issue a single-use Token ID to clients after verifying their payment on Facebook.</p>
+
+            <form onsubmit="createNewToken(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Token ID *</label>
+                <div class="flex gap-2">
+                  <input
+                    id="new-token-code"
+                    type="text"
+                    required
+                    placeholder="e.g. SRA-2026-8492"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 font-mono text-sm uppercase outline-none focus:border-[#00C8F0]" />
+                  <button
+                    type="button"
+                    onclick="generateRandomTokenCode()"
+                    class="shrink-0 px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#101828] text-xs font-bold cursor-pointer"
+                    title="Auto-generate Token ID">
+                    🎲 Generate
+                  </button>
+                </div>
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Client Name / Note (Optional)</label>
+                <input
+                  id="new-token-note"
+                  type="text"
+                  placeholder="e.g. Rahim Store - bKash Paid"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#00C8F0]" />
+              </div>
+
+              <div class="md:col-span-3">
+                <button
+                  type="submit"
+                  class="w-full py-3.5 px-5 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm shadow-cyan-glow transition-all cursor-pointer">
+                  + Save Token ID
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tokens List Table -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="font-extrabold text-[#101828]">Issued Token IDs (<span id="tokens-count">0</span>)</h3>
+              <span class="text-xs text-[#8995A7]">Synced with Supabase <code class="font-mono">access_tokens</code></span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-[#8995A7] border-b border-slate-100">
+                    <th class="py-3.5 px-6">Token ID</th>
+                    <th class="py-3.5 px-6">Client Note</th>
+                    <th class="py-3.5 px-6">Status</th>
+                    <th class="py-3.5 px-6">Created</th>
+                    <th class="py-3.5 px-6 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tokens-table-body" class="divide-y divide-slate-100 text-sm">
+                  <tr>
+                    <td colspan="5" class="py-8 text-center text-[#8995A7]">Loading tokens from Supabase...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FORM SUBMISSIONS VIEWER -->
+        <div id="admin-tab-submissions" class="hidden space-y-6">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#101828]">Client Website Submissions (<span id="submissions-count">0</span>)</h3>
+                <p class="text-xs text-[#8995A7]">Click "Inspect Full Brief" on any row to view Mandatory, Recommended, and Good-to-Provide details.</p>
+              </div>
+              <input
+                id="submission-search-input"
+                type="text"
+                oninput="renderSubmissionsTable()"
+                placeholder="Search business name, token, or category..."
+                class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#00C8F0]" />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-[#8995A7] border-b border-slate-100">
+                    <th class="py-3.5 px-6">Business / Store</th>
+                    <th class="py-3.5 px-6">Category</th>
+                    <th class="py-3.5 px-6">Token ID</th>
+                    <th class="py-3.5 px-6">Contact</th>
+                    <th class="py-3.5 px-6">Submitted</th>
+                    <th class="py-3.5 px-6 text-right">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="submissions-table-body" class="divide-y divide-slate-100 text-sm">
+                  <tr>
+                    <td colspan="6" class="py-8 text-center text-[#8995A7]">Loading submissions from Supabase...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SUPABASE SQL SETUP REFERENCE -->
+        <div id="admin-tab-sql" class="hidden">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#101828]">Supabase Database Tables &amp; RLS SQL</h3>
+                <p class="text-xs text-[#8995A7]">Run this SQL in your Supabase SQL Editor (<code class="font-mono">jjyynshpgqoizexywxml</code>) to ensure both tables and permissions are ready.</p>
+              </div>
+              <button type="button" onclick="copySqlScript()" class="px-4 py-2.5 rounded-xl bg-[#00C8F0] text-[#101828] font-extrabold text-xs cursor-pointer">
+                Copy SQL Script
+              </button>
+            </div>
+            <pre id="supabase-sql-code" class="bg-[#101828] text-cyan-300 p-5 rounded-2xl text-xs font-mono overflow-x-auto leading-relaxed">-- 1. Create access_tokens table
+CREATE TABLE IF NOT EXISTS public.access_tokens (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  token_code TEXT UNIQUE NOT NULL,
+  client_note TEXT,
+  is_active BOOLEAN DEFAULT TRUE,
+  is_used BOOLEAN DEFAULT FALSE,
+  used_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 2. Create website_submissions table
+CREATE TABLE IF NOT EXISTS public.website_submissions (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  token_code TEXT NOT NULL,
+  business_name TEXT NOT NULL,
+  business_category TEXT NOT NULL,
+  logo_option TEXT NOT NULL,
+  logo_data TEXT,
+  business_email TEXT,
+  business_phone TEXT,
+  bkash_details TEXT,
+  nagad_details TEXT,
+  delivery_inside_dhaka NUMERIC NOT NULL,
+  delivery_outside_dhaka NUMERIC NOT NULL,
+  recommended_data JSONB DEFAULT '{}'::jsonb,
+  good_to_provide_data JSONB DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 3. Enable Row Level Security & Public REST Policies
+ALTER TABLE public.access_tokens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.website_submissions ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow anon full access on access_tokens"
+  ON public.access_tokens FOR ALL TO anon USING (true) WITH CHECK (true);
+
+CREATE POLICY "Allow anon full access on website_submissions"
+  ON public.website_submissions FOR ALL TO anon USING (true) WITH CHECK (true);
+
+-- 4. Insert a sample starter Token ID
+INSERT INTO public.access_tokens (token_code, client_note)
+VALUES ('SRA-START-2026', 'Starter Demo Token')
+ON CONFLICT (token_code) DO NOTHING;</pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-[#101828] text-white pt-12 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <span class="text-xl font-extrabold tracking-tight">SRA <span class="text-[#00C8F0]">Digital</span></span>
+          <p class="text-xs tracking-[0.22em] text-[#8995A7] uppercase mt-1">Grow Beyond Limits</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-[#8995A7]">
+          <span>Email: <strong class="text-white">mail.sradigital@gmail.com</strong></span>
+          <span>WhatsApp: <strong class="text-white">01411614563</strong></span>
+          <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" class="text-[#00C8F0] font-bold hover:underline">Facebook Page</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8995A7]">
         <p>© 2026 SRA Digital. All rights reserved.</p>
-        <p>Email: mail.sradigital@gmail.com • WhatsApp: 01411614563</p>
+        <button type="button" onclick="navigateTo('admin')" class="hover:text-[#00C8F0] transition-colors cursor-pointer">Admin Portal</button>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       7. "CREATE YOUR OWN WEBSITE" INTERACTIVE MODAL + MODULAR FORM SLOT
+       MODAL 1: TOKEN GATE MODAL (Triggered by "Create Your Own Website")
   ====================================================================== -->
-  <div id="website-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <!-- Backdrop -->
-    <div onclick="closeWebsiteModal()" class="modal-backdrop fixed inset-0 bg-[#101828]/80 backdrop-blur-sm"></div>
-
-    <!-- Modal Panel -->
-    <div class="modal-panel relative z-10 w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+  <div id="token-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeTokenModal()" class="fixed inset-0 bg-[#101828]/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       
-      <!-- Modal Header -->
-      <div class="bg-[#101828] px-6 sm:px-8 py-5 flex items-center justify-between">
+      <div class="bg-[#101828] px-6 py-5 flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold tracking-[0.2em] text-[#00C8F0] uppercase">SRA Digital Web Studio</span>
-          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
-            Create Your Own Website
-          </h3>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-[#00C8F0] uppercase">Client Access Verification</span>
+          <h3 class="text-xl font-extrabold text-white mt-0.5">Enter Your Token ID</h3>
         </div>
-        <button type="button" onclick="closeWebsiteModal()" aria-label="Close modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button type="button" onclick="closeTokenModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">✕</button>
       </div>
 
-      <!-- Modal Scrollable Content -->
-      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
-        
-        <!-- Mode Switcher: Ready-to-Use Intake Form vs Custom Embed Slot Preview -->
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <p class="text-xs text-[#8995A7] font-medium">
-            Fill out your website requirements below to get started.
-          </p>
+      <div class="p-6 sm:p-7 space-y-5">
+        <form onsubmit="verifyClientToken(event)" class="space-y-4">
+          <div>
+            <label for="token-gate-input" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">
+              Token ID *
+            </label>
+            <input
+              id="token-gate-input"
+              type="text"
+              required
+              placeholder="e.g. SRA-START-2026"
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#00C8F0] outline-none font-mono text-base uppercase tracking-wider text-[#101828]" />
+          </div>
+
+          <div id="token-gate-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-700"></div>
+
           <button
-            type="button"
-            id="toggle-embed-slot-btn"
-            onclick="toggleEmbedSlotView()"
-            class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#00C8F0] text-[11px] font-bold text-[#101828] transition-colors cursor-pointer">
-            View Form Embed Slot
+            id="verify-token-btn"
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm shadow-cyan-glow transition-all cursor-pointer">
+            Verify Token &amp; Open Form →
           </button>
-        </div>
+        </form>
 
-        <!-- ===============================================================
-             MODULAR FORM CONTAINER: id="custom-website-form-embed"
-             Owner can paste Google Form / Typeform / Tally / Custom HTML Form
-             directly inside this container later.
-        ================================================================ -->
-        <div id="custom-website-form-embed">
-          <!-- ADD YOUR CUSTOM FORM EMBED CODE HERE -->
-          <!-- Example: Paste your <iframe> from Google Forms, Typeform, or Tally here and remove the starter form below -->
-
-          <!-- Starter Interactive Intake Form (Works immediately & sends via WhatsApp/Email) -->
-          <form id="starter-website-form" onsubmit="handleStarterFormSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Your Name *</label>
-                <input id="client-name" type="text" required placeholder="e.g. Tanvir Ahmed" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
-              </div>
-              <div>
-                <label for="business-name" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Business / Brand Name *</label>
-                <input id="business-name" type="text" required placeholder="e.g. Dhaka Fashion Hub" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="website-type" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Website Type *</label>
-                <select id="website-type" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm bg-white">
-                  <option value="Business Website">Business Website</option>
-                  <option value="E-commerce Website">E-commerce Website</option>
-                  <option value="Landing Page">Landing Page</option>
-                  <option value="Portfolio Website">Portfolio Website</option>
-                  <option value="Custom Web Application">Custom Web Application</option>
-                  <option value="Domain & Hosting Only">Domain &amp; Hosting Only</option>
-                </select>
-              </div>
-              <div>
-                <label for="client-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">WhatsApp / Phone Number *</label>
-                <input id="client-whatsapp" type="tel" required placeholder="e.g. 017XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
-              </div>
-            </div>
-
-            <div>
-              <label for="project-notes" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Project Details / Features Needed</label>
-              <textarea id="project-notes" rows="3" placeholder="Tell us about your pages, design preferences, or domain idea..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm"></textarea>
-            </div>
-
-            <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
-              <button type="submit" class="w-full sm:flex-1 py-3.5 px-6 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm shadow-cyan-glow transition-all cursor-pointer">
-                Submit &amp; Continue to WhatsApp
-              </button>
-              <button type="button" onclick="closeWebsiteModal()" class="w-full sm:w-auto py-3.5 px-6 rounded-full border border-slate-200 text-[#8995A7] hover:text-[#101828] font-semibold text-sm transition-colors cursor-pointer">
-                Cancel
-              </button>
-            </div>
-          </form>
-
-          <!-- Custom Embed Developer Placeholder Box (Toggled via "View Form Embed Slot") -->
-          <div id="embed-placeholder-box" class="hidden rounded-2xl border-2 border-dashed border-[#00C8F0] bg-[#E6FAFE]/50 p-6 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-[#101828] text-[#00C8F0] mx-auto flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              </svg>
-            </div>
-            <h4 class="text-base font-extrabold text-[#101828]">Custom Form Embed Slot Ready</h4>
-            <p class="text-xs sm:text-sm text-[#8995A7] max-w-md mx-auto leading-relaxed">
-              This container (<code class="px-1.5 py-0.5 rounded bg-white text-[#101828] font-mono text-xs">#custom-website-form-embed</code>) is structured for you to paste your <strong>Google Form, Typeform, Tally, or custom HTML form</strong> later.
-            </p>
-            <div class="text-left bg-[#101828] text-slate-300 rounded-xl p-3.5 font-mono text-[11px] overflow-x-auto">
-              &lt;!-- ADD YOUR CUSTOM FORM EMBED CODE HERE --&gt;<br/>
-              &lt;div id="custom-website-form-embed"&gt;<br/>
-              &nbsp;&nbsp;&lt;iframe src="YOUR_FORM_URL" width="100%" height="520"&gt;&lt;/iframe&gt;<br/>
-              &lt;/div&gt;
-            </div>
+        <!-- Required Facebook Payment Instruction Notice -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 space-y-2.5 text-center">
+          <p class="text-xs sm:text-sm font-semibold text-[#101828] leading-relaxed">
+            Please complete your payment through our Facebook page to get your token.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
+            <a
+              href="https://www.facebook.com/sradigital/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+              Go to Facebook Page →
+            </a>
+            <a
+              href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20want%20to%20complete%20my%20payment%20and%20get%20a%20Token%20ID."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-bold transition-colors">
+              WhatsApp: 01411614563
+            </a>
           </div>
         </div>
-
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <!-- =====================================================================
+       MODAL 2: ADMIN SUBMISSION INSPECTOR MODAL
+  ====================================================================== -->
+  <div id="submission-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeSubmissionModal()" class="fixed inset-0 bg-[#101828]/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-[#101828] px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-[#00C8F0] uppercase">Full Client Brief</span>
+          <h3 id="detail-modal-title" class="text-xl font-extrabold text-white mt-0.5">Submission Details</h3>
+        </div>
+        <button type="button" onclick="closeSubmissionModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">✕</button>
+      </div>
+      <div id="submission-detail-content" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
   <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#101828] text-white text-sm font-semibold shadow-2xl border border-[#00C8F0]/40">
     <span class="w-2.5 h-2.5 rounded-full bg-[#00C8F0]"></span>
     <span id="toast-message">Notification</span>
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT INTERACTIVITY
+       JAVASCRIPT: SUPABASE CLIENT, ROUTING, VALIDATION & ADMIN DASHBOARD
   ====================================================================== -->
   <script>
-    // 1. Mobile Navigation Drawer Toggle
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION
+    // =========================================================================
+    const SUPABASE_REST_URL = 'https://jjyynshpgqoizexywxml.supabase.co/rest/v1';
+    const SUPABASE_ANON_KEY = 'sb_publishable_C2nirxCSj2YoNVk_jAk0Og_2DIFKhs6';
+
+    const supabaseHeaders = {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation'
+    };
+
+    // Application State
+    let verifiedTokenCode = sessionStorage.getItem('sra_verified_token') || '';
+    let uploadedLogoBase64 = '';
+    let adminUnlocked = sessionStorage.getItem('sra_admin_unlocked') === 'true';
+    let cachedTokens = [];
+    let cachedSubmissions = [];
+
+    // =========================================================================
+    // 2. MULTI-VIEW NAVIGATION & ROUTING
+    // =========================================================================
+    function navigateTo(viewName, sectionId = null) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+
+      if (viewName === 'create-website') {
+        if (!verifiedTokenCode) {
+          document.getElementById('view-home').classList.remove('hidden');
+          openTokenModal();
+          return;
+        }
+        document.getElementById('view-create-website').classList.remove('hidden');
+        document.getElementById('active-token-badge').textContent = verifiedTokenCode;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewName === 'admin') {
+        document.getElementById('view-admin').classList.remove('hidden');
+        if (adminUnlocked) {
+          document.getElementById('admin-login-gate').classList.add('hidden');
+          document.getElementById('admin-workspace').classList.remove('hidden');
+          refreshAdminData();
+        } else {
+          document.getElementById('admin-login-gate').classList.remove('hidden');
+          document.getElementById('admin-workspace').classList.add('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById('view-home').classList.remove('hidden');
+        if (sectionId) {
+          setTimeout(() => {
+            const target = document.getElementById(sectionId);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 50);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    // Mobile Drawer Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const hamburgerIcon = document.getElementById('hamburger-icon');
@@ -1009,154 +1632,661 @@
       closeIcon.classList.toggle('hidden', !isHidden);
     });
 
-    // Close mobile menu when clicking a navigation link
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        hamburgerIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
-      });
-    });
-
-    // 2. Smooth Jump & Highlight to Specific Service Card from Hero Pills
-    function jumpToService(serviceId) {
-      // Ensure "All Services" filter is active so the card is visible
-      filterServices('all');
-      const targetCard = document.getElementById(serviceId);
-      if (targetCard) {
-        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        targetCard.classList.remove('service-highlight');
-        void targetCard.offsetWidth; // trigger reflow
-        targetCard.classList.add('service-highlight');
-      }
-    }
-
-    // 3. Interactive Filter Tabs for the 5 Core Services
-    const filterButtons = document.querySelectorAll('.service-filter-btn');
-    const serviceCards = document.querySelectorAll('.service-card');
-
-    function filterServices(category) {
-      filterButtons.forEach(btn => {
-        const isMatch = btn.getAttribute('data-filter') === category;
-        if (isMatch) {
-          btn.classList.add('bg-[#00C8F0]', 'text-[#101828]', 'font-bold');
-          btn.classList.remove('bg-[#1D2939]', 'text-[#8995A7]', 'font-semibold');
-        } else {
-          btn.classList.remove('bg-[#00C8F0]', 'text-[#101828]', 'font-bold');
-          btn.classList.add('bg-[#1D2939]', 'text-[#8995A7]', 'font-semibold');
-        }
-      });
-
-      serviceCards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterServices(btn.getAttribute('data-filter'));
-      });
-    });
-
-    // 4. "Create Your Own Website" Modal Controls
-    const websiteModal = document.getElementById('website-modal');
-    const starterForm = document.getElementById('starter-website-form');
-    const embedPlaceholderBox = document.getElementById('embed-placeholder-box');
-    const toggleEmbedBtn = document.getElementById('toggle-embed-slot-btn');
-    let showingEmbedPlaceholder = false;
-
-    function openWebsiteModal(source) {
-      // Close mobile menu if open
+    function closeMobileMenu() {
       mobileMenu.classList.add('hidden');
       hamburgerIcon.classList.remove('hidden');
       closeIcon.classList.add('hidden');
-
-      websiteModal.classList.remove('hidden');
-      websiteModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
     }
 
-    function closeWebsiteModal() {
-      websiteModal.classList.add('hidden');
-      websiteModal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    // Close modal on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !websiteModal.classList.contains('hidden')) {
-        closeWebsiteModal();
-      }
-    });
-
-    // Toggle between starter intake form and developer embed slot preview
-    function toggleEmbedSlotView() {
-      showingEmbedPlaceholder = !showingEmbedPlaceholder;
-      if (showingEmbedPlaceholder) {
-        starterForm.classList.add('hidden');
-        embedPlaceholderBox.classList.remove('hidden');
-        toggleEmbedBtn.textContent = 'Back to Intake Form';
-      } else {
-        starterForm.classList.remove('hidden');
-        embedPlaceholderBox.classList.add('hidden');
-        toggleEmbedBtn.textContent = 'View Form Embed Slot';
+    // Service Filter & Jump Helpers
+    function jumpToService(serviceId) {
+      filterServices('all');
+      const card = document.getElementById(serviceId);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('service-highlight');
+        void card.offsetWidth;
+        card.classList.add('service-highlight');
       }
     }
 
-    // Handle starter website form submission (formats inquiry and opens WhatsApp)
-    function handleStarterFormSubmit(event) {
+    const filterBtns = document.querySelectorAll('.service-filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    function filterServices(cat) {
+      filterBtns.forEach(btn => {
+        const active = btn.getAttribute('data-filter') === cat;
+        btn.classList.toggle('bg-[#00C8F0]', active);
+        btn.classList.toggle('text-[#101828]', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('bg-[#1D2939]', !active);
+        btn.classList.toggle('text-[#8995A7]', !active);
+      });
+      serviceCards.forEach(card => {
+        card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-category') !== cat);
+      });
+    }
+
+    filterBtns.forEach(btn => btn.addEventListener('click', () => filterServices(btn.getAttribute('data-filter'))));
+
+    // =========================================================================
+    // 3. TOKEN GATE MODAL & SUPABASE VERIFICATION
+    // =========================================================================
+    function openTokenModal() {
+      const modal = document.getElementById('token-gate-modal');
+      document.getElementById('token-gate-error').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('token-gate-input').focus(), 100);
+    }
+
+    function closeTokenModal() {
+      const modal = document.getElementById('token-gate-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function verifyClientToken(event) {
       event.preventDefault();
-      const name = document.getElementById('client-name').value.trim();
-      const business = document.getElementById('business-name').value.trim();
-      const type = document.getElementById('website-type').value;
-      const phone = document.getElementById('client-whatsapp').value.trim();
-      const notes = document.getElementById('project-notes').value.trim();
+      const inputEl = document.getElementById('token-gate-input');
+      const errorBox = document.getElementById('token-gate-error');
+      const submitBtn = document.getElementById('verify-token-btn');
+      const rawToken = inputEl.value.trim().toUpperCase();
 
-      const message = `Hello SRA Digital! I want to create my own website.%0A%0A` +
-        `*Name:* ${encodeURIComponent(name)}%0A` +
-        `*Business:* ${encodeURIComponent(business)}%0A` +
-        `*Website Type:* ${encodeURIComponent(type)}%0A` +
-        `*Contact:* ${encodeURIComponent(phone)}%0A` +
-        (notes ? `*Details:* ${encodeURIComponent(notes)}` : '');
+      if (!rawToken) return;
 
-      showToast('Redirecting to SRA Digital WhatsApp...');
-      closeWebsiteModal();
-      window.open(`https://wa.me/8801411614563?text=${message}`, '_blank', 'noopener,noreferrer');
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verifying Token...';
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_REST_URL}/access_tokens?token_code=eq.${encodeURIComponent(rawToken)}&select=*`,
+          { method: 'GET', headers: supabaseHeaders }
+        );
+
+        if (!res.ok) {
+          throw new Error(`Database error (${res.status}). Make sure Supabase tables are created.`);
+        }
+
+        const rows = await res.json();
+
+        if (!rows || rows.length === 0) {
+          errorBox.textContent = 'Invalid Token ID. Please check your code or complete payment through our Facebook page to get a valid token.';
+          errorBox.classList.remove('hidden');
+        } else {
+          const tokenRecord = rows[0];
+          if (!tokenRecord.is_active) {
+            errorBox.textContent = 'This Token ID has been deactivated. Please contact SRA Digital on Facebook or WhatsApp.';
+            errorBox.classList.remove('hidden');
+          } else if (tokenRecord.is_used) {
+            errorBox.textContent = 'This Token ID has already been used for a website submission. Please request a new token.';
+            errorBox.classList.remove('hidden');
+          } else {
+            // Token is valid!
+            verifiedTokenCode = tokenRecord.token_code;
+            sessionStorage.setItem('sra_verified_token', verifiedTokenCode);
+            closeTokenModal();
+            showToast('Token verified! Welcome to SRA Digital Web Studio.');
+            navigateTo('create-website');
+          }
+        }
+      } catch (err) {
+        errorBox.textContent = err.message || 'Unable to verify token right now. Please check your internet connection.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Verify Token & Open Form →';
+      }
     }
 
-    // 5. Clipboard Copy & Toast Helper (No alert() used)
-    function copyText(text, successMsg) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
+    // =========================================================================
+    // 4. CLIENT WEBSITE INTAKE FORM LOGIC & PROGRESSIVE DISCLOSURE
+    // =========================================================================
+    function toggleOptionalSection(bodyId, btnId) {
+      const body = document.getElementById(bodyId);
+      const btn = document.getElementById(btnId);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+
+      if (bodyId === 'recommended-body') {
+        btn.innerHTML = isHidden ? '− Hide Recommended Details' : '+ I want to fill Recommended Details';
+      } else {
+        btn.innerHTML = isHidden ? '− Hide Advanced Details' : '+ I want to provide Advanced Details';
+      }
+    }
+
+    function toggleLogoOption() {
+      const selected = document.querySelector('input[name="logo-option"]:checked').value;
+      document.getElementById('logo-upload-panel').classList.toggle('hidden', selected !== 'upload');
+      document.getElementById('logo-generate-panel').classList.toggle('hidden', selected !== 'generate');
+      updateMandatoryProgress();
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Logo image is larger than 2MB. Please use a smaller file or paste a URL.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedLogoBase64 = e.target.result;
+        const preview = document.getElementById('logo-preview-img');
+        preview.src = uploadedLogoBase64;
+        preview.classList.remove('hidden');
+        updateMandatoryProgress();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateMandatoryProgress() {
+      let completed = 0;
+
+      // 1. Business Name
+      if (document.getElementById('m-business-name').value.trim()) completed++;
+      // 2. Category
+      if (document.getElementById('m-business-category').value) completed++;
+      // 3. Logo
+      const logoOpt = document.querySelector('input[name="logo-option"]:checked').value;
+      if (logoOpt === 'generate' || uploadedLogoBase64 || document.getElementById('m-logo-url').value.trim()) {
+        completed++;
+      }
+      // 4. Email OR Phone
+      if (document.getElementById('m-business-email').value.trim() || document.getElementById('m-business-phone').value.trim()) {
+        completed++;
+      }
+      // 5. bKash OR Nagad
+      if (document.getElementById('m-bkash-number').value.trim() || document.getElementById('m-nagad-number').value.trim()) {
+        completed++;
+      }
+      // 6. Delivery Inside & Outside Dhaka
+      if (document.getElementById('m-delivery-inside').value !== '' && document.getElementById('m-delivery-outside').value !== '') {
+        completed++;
+      }
+
+      const pct = Math.round((completed / 6) * 100);
+      document.getElementById('mandatory-progress-text').textContent = `${completed} / 6 Completed`;
+      document.getElementById('mandatory-progress-bar').style.width = `${pct}%`;
+    }
+
+    async function submitWebsiteForm(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById('form-error-box');
+      const submitBtn = document.getElementById('submit-intake-btn');
+      errorBox.classList.add('hidden');
+
+      // Validate all 6 Mandatory Requirements
+      const businessName = document.getElementById('m-business-name').value.trim();
+      const businessCategory = document.getElementById('m-business-category').value;
+      const logoOption = document.querySelector('input[name="logo-option"]:checked').value;
+      const logoUrl = document.getElementById('m-logo-url').value.trim();
+      const logoGenNotes = document.getElementById('m-logo-generate-notes').value.trim();
+      const businessEmail = document.getElementById('m-business-email').value.trim();
+      const businessPhone = document.getElementById('m-business-phone').value.trim();
+      const bkashNumber = document.getElementById('m-bkash-number').value.trim();
+      const bkashType = document.getElementById('m-bkash-type').value;
+      const nagadNumber = document.getElementById('m-nagad-number').value.trim();
+      const nagadType = document.getElementById('m-nagad-type').value;
+      const insideDhaka = document.getElementById('m-delivery-inside').value;
+      const outsideDhaka = document.getElementById('m-delivery-outside').value;
+
+      const errors = [];
+      if (!businessName) errors.push('1. Business / Store Name is required.');
+      if (!businessCategory) errors.push('2. Please select one of the 5 Business Categories.');
+      if (logoOption === 'upload' && !uploadedLogoBase64 && !logoUrl) {
+        errors.push('3. Please upload a Business Logo, paste a Logo URL, or select "Request SRA Digital to Generate One".');
+      }
+      if (!businessEmail && !businessPhone) {
+        errors.push('4. At least one of Business Email or Business Phone Number is mandatory.');
+      }
+      if (!bkashNumber && !nagadNumber) {
+        errors.push('5. At least one payment method (bKash or Nagad number) is mandatory.');
+      }
+      if (insideDhaka === '' || outsideDhaka === '') {
+        errors.push('6. Delivery charges for both Inside Dhaka and Outside Dhaka are required.');
+      }
+
+      if (errors.length > 0) {
+        errorBox.innerHTML = '<strong>Please complete all 6 Mandatory Requirements:</strong><ul class="list-disc pl-5 mt-1 space-y-0.5">' +
+          errors.map(e => `<li>${e}</li>`).join('') + '</ul>';
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Collect Recommended Requirements
+      const selectedColorEl = document.querySelector('input[name="r-brand-colors"]:checked');
+      const recommendedData = {
+        business_category_details: document.getElementById('r-category-details').value.trim(),
+        facebook_page_link: document.getElementById('r-facebook').value.trim(),
+        instagram_link: document.getElementById('r-instagram').value.trim(),
+        other_social_links: document.getElementById('r-other-social').value.trim(),
+        brand_colours: selectedColorEl ? selectedColorEl.value : '',
+        brand_slogan: document.getElementById('r-slogan').value.trim(),
+        whatsapp_number: document.getElementById('r-whatsapp').value.trim(),
+        product_categories: document.getElementById('r-product-categories').value.trim(),
+        cash_on_delivery: document.getElementById('r-cod-available').value,
+        admin_email: document.getElementById('r-admin-email').value.trim() || businessEmail
+      };
+
+      // Collect Good-to-Provide Requirements
+      const goodToProvideData = {
+        short_business_description: document.getElementById('g-short-desc').value.trim(),
+        business_address: document.getElementById('g-business-address').value.trim(),
+        preferred_fonts: document.getElementById('g-preferred-fonts').value.trim(),
+        reference_websites: document.getElementById('g-reference-websites').value.trim(),
+        hero_banner_image: document.getElementById('g-hero-image').value.trim(),
+        hero_banner_heading: document.getElementById('g-hero-heading').value.trim(),
+        hero_banner_description: document.getElementById('g-hero-desc').value.trim(),
+        promotional_banners: document.getElementById('g-promo-banners').value.trim(),
+        about_us_description: document.getElementById('g-about-us').value.trim(),
+        why_choose_us: document.getElementById('g-why-choose-us').value.trim(),
+        store_policies: document.getElementById('g-store-policies').value.trim(),
+        customer_support_number: document.getElementById('g-support-number').value.trim(),
+        google_maps_location: document.getElementById('g-google-maps').value.trim(),
+        product_names: document.getElementById('g-product-names').value.trim(),
+        product_images: document.getElementById('g-product-images').value.trim(),
+        product_descriptions: document.getElementById('g-product-descriptions').value.trim(),
+        product_prices: document.getElementById('g-product-prices').value.trim(),
+        discounted_prices: document.getElementById('g-discounted-prices').value.trim(),
+        available_sizes: document.getElementById('g-available-sizes').value.trim(),
+        available_colours: document.getElementById('g-available-colours').value.trim(),
+        product_variants: document.getElementById('g-product-variants').value.trim(),
+        stock_quantities: document.getElementById('g-stock-quantities').value.trim(),
+        free_delivery_conditions: document.getElementById('g-free-delivery').value.trim(),
+        minimum_order_amount: document.getElementById('g-min-order').value.trim(),
+        return_exchange_policy: document.getElementById('g-return-policy').value.trim(),
+        preferred_website_layout: document.getElementById('g-website-layout').value.trim(),
+        preferred_colour_combination: document.getElementById('g-pref-color-combo').value.trim(),
+        homepage_banner_preferences: document.getElementById('g-banner-pref').value.trim(),
+        homepage_sections: document.getElementById('g-homepage-sections').value.trim(),
+        product_display_preferences: document.getElementById('g-product-display').value.trim(),
+        special_features_requested: document.getElementById('g-special-features').value.trim(),
+        existing_domain: document.getElementById('g-existing-domain').value.trim(),
+        existing_hosting: document.getElementById('g-existing-hosting').value.trim(),
+        admin_full_name: document.getElementById('g-admin-name').value.trim(),
+        admin_phone_number: document.getElementById('g-admin-phone').value.trim(),
+        preferred_login_email: document.getElementById('g-preferred-login-email').value.trim(),
+        additional_staff_accounts: document.getElementById('g-staff-accounts').value.trim()
+      };
+
+      const payload = {
+        token_code: verifiedTokenCode,
+        business_name: businessName,
+        business_category: businessCategory,
+        logo_option: logoOption,
+        logo_data: logoOption === 'upload' ? (uploadedLogoBase64 || logoUrl) : (logoGenNotes || 'Requested SRA Digital to generate logo'),
+        business_email: businessEmail || null,
+        business_phone: businessPhone || null,
+        bkash_details: bkashNumber ? `${bkashNumber} (${bkashType})` : null,
+        nagad_details: nagadNumber ? `${nagadNumber} (${nagadType})` : null,
+        delivery_inside_dhaka: Number(insideDhaka),
+        delivery_outside_dhaka: Number(outsideDhaka),
+        recommended_data: recommendedData,
+        good_to_provide_data: goodToProvideData
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving to Supabase...';
+
+      try {
+        // 1. Insert submission into website_submissions
+        const insertRes = await fetch(`${SUPABASE_REST_URL}/website_submissions`, {
+          method: 'POST',
+          headers: supabaseHeaders,
+          body: JSON.stringify(payload)
+        });
+
+        if (!insertRes.ok) {
+          const errText = await insertRes.text();
+          throw new Error(`Failed to save submission: ${errText}`);
+        }
+
+        // 2. Mark token as used in access_tokens
+        await fetch(`${SUPABASE_REST_URL}/access_tokens?token_code=eq.${encodeURIComponent(verifiedTokenCode)}`, {
+          method: 'PATCH',
+          headers: supabaseHeaders,
+          body: JSON.stringify({ is_used: true, used_at: new Date().toISOString() })
+        });
+
+        // Show Receipt Screen
+        document.getElementById('receipt-token').textContent = verifiedTokenCode;
+        document.getElementById('receipt-business').textContent = businessName;
+        document.getElementById('receipt-category').textContent = businessCategory;
+
+        document.getElementById('intake-form-wrapper').classList.add('hidden');
+        document.getElementById('submission-success-card').classList.remove('hidden');
+
+        // Clear session token so it cannot be reused
+        sessionStorage.removeItem('sra_verified_token');
+        verifiedTokenCode = '';
+        showToast('Website brief submitted successfully!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        errorBox.textContent = err.message || 'Submission failed. Please check your connection and try again.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Website Details →';
+      }
+    }
+
+    // =========================================================================
+    // 5. ADMIN DASHBOARD LOGIC (TOKENS & SUBMISSIONS)
+    // =========================================================================
+    function unlockAdminDashboard(event) {
+      event.preventDefault();
+      const pass = document.getElementById('admin-passcode-input').value.trim();
+      if (pass === 'sra2026') {
+        adminUnlocked = true;
+        sessionStorage.setItem('sra_admin_unlocked', 'true');
+        document.getElementById('admin-login-gate').classList.add('hidden');
+        document.getElementById('admin-workspace').classList.remove('hidden');
+        showToast('Admin Dashboard Unlocked');
+        refreshAdminData();
+      } else {
+        showToast('Incorrect passcode. Hint: sra2026');
+      }
+    }
+
+    function lockAdminDashboard() {
+      adminUnlocked = false;
+      sessionStorage.removeItem('sra_admin_unlocked');
+      document.getElementById('admin-workspace').classList.add('hidden');
+      document.getElementById('admin-login-gate').classList.remove('hidden');
+      document.getElementById('admin-passcode-input').value = '';
+    }
+
+    function switchAdminTab(tabName) {
+      ['tokens', 'submissions', 'sql'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const active = t === tabName;
+        btn.classList.toggle('bg-[#00C8F0]', active);
+        btn.classList.toggle('text-[#101828]', active);
+        btn.classList.toggle('font-extrabold', active);
+        btn.classList.toggle('bg-[#1D2939]', !active);
+        btn.classList.toggle('text-[#8995A7]', !active);
+      });
+    }
+
+    function generateRandomTokenCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let part1 = '';
+      let part2 = '';
+      for (let i = 0; i < 4; i++) {
+        part1 += chars.charAt(Math.floor(Math.random() * chars.length));
+        part2 += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById('new-token-code').value = `SRA-${part1}-${part2}`;
+    }
+
+    async function refreshAdminData() {
+      await Promise.all([fetchTokens(), fetchSubmissions()]);
+    }
+
+    async function fetchTokens() {
+      const tbody = document.getElementById('tokens-table-body');
+      try {
+        const res = await fetch(`${SUPABASE_REST_URL}/access_tokens?select=*&order=created_at.desc`, {
+          method: 'GET',
+          headers: supabaseHeaders
+        });
+        if (!res.ok) throw new Error('Could not fetch tokens. Ensure SQL setup has been run.');
+        cachedTokens = await res.json();
+        document.getElementById('tokens-count').textContent = cachedTokens.length;
+
+        if (cachedTokens.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-[#8995A7]">No tokens created yet. Generate your first Token ID above!</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = cachedTokens.map(t => {
+          const statusBadge = t.is_used
+            ? '<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">Used</span>'
+            : t.is_active
+              ? '<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Available</span>'
+              : '<span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">Revoked</span>';
+
+          const dateStr = t.created_at ? new Date(t.created_at).toLocaleDateString() : '—';
+
+          return `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-6 font-mono font-extrabold text-[#101828]">${escapeHtml(t.token_code)}</td>
+              <td class="py-4 px-6 text-slate-600">${escapeHtml(t.client_note || '—')}</td>
+              <td class="py-4 px-6">${statusBadge}</td>
+              <td class="py-4 px-6 text-xs text-[#8995A7]">${dateStr}</td>
+              <td class="py-4 px-6 text-right space-x-2">
+                <button type="button" onclick="copyText('${escapeHtml(t.token_code)}', 'Token copied!')" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#00C8F0] text-xs font-bold text-[#101828] cursor-pointer">Copy</button>
+                <button type="button" onclick="deleteToken('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 cursor-pointer">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-rose-600 text-xs font-semibold">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    async function createNewToken(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById('new-token-code');
+      const noteInput = document.getElementById('new-token-note');
+      const tokenCode = codeInput.value.trim().toUpperCase();
+      const clientNote = noteInput.value.trim();
+
+      if (!tokenCode) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_REST_URL}/access_tokens`, {
+          method: 'POST',
+          headers: supabaseHeaders,
+          body: JSON.stringify({
+            token_code: tokenCode,
+            client_note: clientNote || null,
+            is_active: true,
+            is_used: false
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText.includes('duplicate') ? 'This Token ID already exists!' : 'Failed to create token.');
+        }
+
+        codeInput.value = '';
+        noteInput.value = '';
+        showToast(`Token ${tokenCode} saved to Supabase!`);
+        await fetchTokens();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function deleteToken(id) {
+      try {
+        await fetch(`${SUPABASE_REST_URL}/access_tokens?id=eq.${id}`, {
+          method: 'DELETE',
+          headers: supabaseHeaders
+        });
+        showToast('Token deleted.');
+        await fetchTokens();
+      } catch (err) {
+        showToast('Could not delete token.');
+      }
+    }
+
+    async function fetchSubmissions() {
+      const tbody = document.getElementById('submissions-table-body');
+      try {
+        const res = await fetch(`${SUPABASE_REST_URL}/website_submissions?select=*&order=created_at.desc`, {
+          method: 'GET',
+          headers: supabaseHeaders
+        });
+        if (!res.ok) throw new Error('Could not fetch submissions. Ensure SQL setup has been run.');
+        cachedSubmissions = await res.json();
+        renderSubmissionsTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-rose-600 text-xs font-semibold">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderSubmissionsTable() {
+      const tbody = document.getElementById('submissions-table-body');
+      const query = (document.getElementById('submission-search-input').value || '').toLowerCase();
+
+      const filtered = cachedSubmissions.filter(s =>
+        (s.business_name || '').toLowerCase().includes(query) ||
+        (s.business_category || '').toLowerCase().includes(query) ||
+        (s.token_code || '').toLowerCase().includes(query)
+      );
+
+      document.getElementById('submissions-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-[#8995A7]">No website submissions found yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((sub, idx) => {
+        const contact = [sub.business_phone, sub.business_email].filter(Boolean).join(' • ') || '—';
+        const dateStr = sub.created_at ? new Date(sub.created_at).toLocaleDateString() : '—';
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-4 px-6 font-bold text-[#101828]">${escapeHtml(sub.business_name)}</td>
+            <td class="py-4 px-6 text-xs text-slate-600">${escapeHtml(sub.business_category)}</td>
+            <td class="py-4 px-6 font-mono text-xs font-bold text-[#0284C7]">${escapeHtml(sub.token_code)}</td>
+            <td class="py-4 px-6 text-xs text-slate-600">${escapeHtml(contact)}</td>
+            <td class="py-4 px-6 text-xs text-[#8995A7]">${dateStr}</td>
+            <td class="py-4 px-6 text-right">
+              <button type="button" onclick="inspectSubmission('${sub.id}')" class="px-4 py-2 rounded-xl bg-[#101828] hover:bg-[#00C8F0] hover:text-[#101828] text-white text-xs font-bold transition-colors cursor-pointer">
+                Inspect Full Brief
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function inspectSubmission(id) {
+      const sub = cachedSubmissions.find(s => s.id === id);
+      if (!sub) return;
+
+      document.getElementById('detail-modal-title').textContent = `${sub.business_name} (${sub.token_code})`;
+      const container = document.getElementById('submission-detail-content');
+
+      const isImageData = sub.logo_data && (sub.logo_data.startsWith('data:image') || sub.logo_data.startsWith('http'));
+      const logoHtml = isImageData
+        ? `<img src="${escapeHtml(sub.logo_data)}" alt="Client Logo" class="w-20 h-20 object-contain rounded-xl border border-slate-200 bg-white p-1" />`
+        : `<span class="text-slate-700">${escapeHtml(sub.logo_data || 'N/A')}</span>`;
+
+      const renderKeyValGrid = (obj) => {
+        if (!obj || typeof obj !== 'object') return '<p class="text-xs text-[#8995A7]">None provided.</p>';
+        const entries = Object.entries(obj).filter(([_, v]) => v !== '' && v !== null && v !== undefined);
+        if (entries.length === 0) return '<p class="text-xs text-[#8995A7]">Client skipped this optional section.</p>';
+        return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` +
+          entries.map(([k, v]) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-[#8995A7]">${escapeHtml(k.replace(/_/g, ' '))}</span>
+              <span class="block text-xs font-semibold text-[#101828] mt-0.5 break-words">${escapeHtml(String(v))}</span>
+            </div>
+          `).join('') + `</div>`;
+      };
+
+      container.innerHTML = `
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-1.5">1. Mandatory Requirements</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Business / Store Name</span><strong class="text-xs text-[#101828]">${escapeHtml(sub.business_name)}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Category</span><strong class="text-xs text-[#101828]">${escapeHtml(sub.business_category)}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Business Email</span><strong class="text-xs text-[#101828]">${escapeHtml(sub.business_email || '—')}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Business Phone</span><strong class="text-xs text-[#101828]">${escapeHtml(sub.business_phone || '—')}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">bKash Details</span><strong class="text-xs text-[#101828]">${escapeHtml(sub.bkash_details || '—')}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Nagad Details</span><strong class="text-xs text-[#101828]">${escapeHtml(sub.nagad_details || '—')}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Delivery Inside Dhaka</span><strong class="text-xs text-[#101828]">৳ ${escapeHtml(String(sub.delivery_inside_dhaka))}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="block text-[10px] font-bold text-[#8995A7] uppercase">Delivery Outside Dhaka</span><strong class="text-xs text-[#101828]">৳ ${escapeHtml(String(sub.delivery_outside_dhaka))}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 sm:col-span-2"><span class="block text-[10px] font-bold text-[#8995A7] uppercase mb-1">Logo (${escapeHtml(sub.logo_option)})</span>${logoHtml}</div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-1.5">2. Recommended Requirements</h4>
+          ${renderKeyValGrid(sub.recommended_data)}
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] border-b border-slate-200 pb-1.5">3. Good to Provide Details</h4>
+          ${renderKeyValGrid(sub.good_to_provide_data)}
+        </div>
+      `;
+
+      const modal = document.getElementById('submission-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSubmissionModal() {
+      const modal = document.getElementById('submission-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copySqlScript() {
+      const sql = document.getElementById('supabase-sql-code').textContent;
+      copyText(sql, 'Supabase SQL script copied to clipboard!');
+    }
+
+    // =========================================================================
+    // 6. UTILITIES (COPY, TOAST, ESCAPE)
+    // =========================================================================
+    function copyText(text, msg) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
       try {
         document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        showToast('Could not copy automatically.');
+        showToast(msg);
+      } catch (e) {
+        showToast('Copy failed.');
       }
-      document.body.removeChild(tempInput);
+      document.body.removeChild(el);
     }
 
-    let toastTimeout;
-    function showToast(message) {
+    let toastTimer;
+    function showToast(msg) {
       const toast = document.getElementById('toast-notification');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
+      document.getElementById('toast-message').textContent = msg;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 3200);
+      }, 3400);
     }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize URL Hash Routing on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'admin') {
+        navigateTo('admin');
+      } else if (hash === 'create-website' && verifiedTokenCode) {
+        navigateTo('create-website');
+      }
+    });
   </script>
 </body>
 </html>
