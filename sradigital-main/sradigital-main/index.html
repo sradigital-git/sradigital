@@ -4780,7 +4780,7 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
         `;
       }).join('');
 
-      iframe.src = `templates/${theme.number}-${theme.id}.html`;
+      iframe.src = `templates/${theme.number}-${theme.id}.html?v=3`;
       viewer.classList.remove('hidden');
       viewer.classList.add('flex');
       document.body.style.overflow = 'hidden';
