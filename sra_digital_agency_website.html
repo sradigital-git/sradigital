@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRA Digital — Grow Beyond Limits</title>
+  <meta name="description" content="SRA Digital — Branding, Website & Web Development, AI-Powered Ad & Video Creation, Digital Advertising, and Business Automation & AI Solutions." />
+
+  <!-- Google Fonts: Inter + Hind Siliguri for crisp Bengali typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#101828',
+              light: '#1D2939',
+              dark: '#0A0F1A',
+            },
+            cyanbrand: {
+              DEFAULT: '#00C8F0',
+              hover: '#00B2D6',
+              soft: '#E6FAFE',
+            },
+            coolgrey: '#8995A7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'cyan-glow': '0 10px 30px -5px rgba(0, 200, 240, 0.35)',
+            'card': '0 10px 40px -10px rgba(16, 24, 40, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle architectural grid & concentric ring inspiration from SRA Digital brand identity */
+    .hero-rings {
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(0, 200, 240, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 50% 45%, transparent 34%, rgba(137, 149, 167, 0.14) 34.3%, transparent 34.6%),
+        radial-gradient(circle at 50% 45%, transparent 48%, rgba(0, 200, 240, 0.16) 48.3%, transparent 48.6%);
+    }
+
+    /* Highlight animation when jumping to a specific service card */
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(0, 200, 240, 0.65); border-color: #00C8F0; }
+      70% { box-shadow: 0 0 0 14px rgba(0, 200, 240, 0); border-color: #00C8F0; }
+      100% { box-shadow: 0 10px 40px -10px rgba(16, 24, 40, 0.08); }
+    }
+    .service-highlight {
+      animation: pulseHighlight 1.6s ease-out;
+    }
+
+    /* Smooth modal transition */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#101828] font-sans antialiased selection:bg-[#00C8F0] selection:text-[#101828]">
+
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo & Wordmark (Recreated 3-bar ascending rounded-pill growth SVG) -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SRA Digital Logo">
+              <defs>
+                <linearGradient id="sraBar1" x1="15" y1="85" x2="35" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#062266" />
+                  <stop offset="100%" stop-color="#0B47B8" />
+                </linearGradient>
+                <linearGradient id="sraBar2" x1="40" y1="85" x2="60" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0066EB" />
+                  <stop offset="100%" stop-color="#0095FF" />
+                </linearGradient>
+                <linearGradient id="sraBar3" x1="65" y1="85" x2="85" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00A8E8" />
+                  <stop offset="100%" stop-color="#00E5FF" />
+                </linearGradient>
+              </defs>
+              <!-- Bar 1 (Short) -->
+              <g transform="rotate(-12 24 67)">
+                <rect x="13" y="48" width="22" height="38" rx="11" fill="url(#sraBar1)" />
+              </g>
+              <!-- Bar 2 (Medium) -->
+              <g transform="rotate(-12 49 58)">
+                <rect x="38" y="30" width="22" height="56" rx="11" fill="url(#sraBar2)" />
+              </g>
+              <!-- Bar 3 (Tall) -->
+              <g transform="rotate(-12 74 49)">
+                <rect x="63" y="12" width="22" height="74" rx="11" fill="url(#sraBar3)" />
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold tracking-tight text-[#101828] leading-none">
+              SRA <span class="text-[#00C8F0]">Digital</span>
+            </span>
+            <span class="text-[10px] font-semibold tracking-[0.22em] text-[#8995A7] uppercase mt-1">
+              Grow Beyond Limits
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Home</a>
+          <a href="#services" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Services</a>
+          <a href="#why-us" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Why SRA Digital</a>
+          <a href="#contact" class="text-sm font-semibold text-[#101828] hover:text-[#00C8F0] transition-colors">Contact</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openWebsiteModal('General Inquiry')"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-bold text-sm shadow-cyan-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Create Your Own Website
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="md:hidden p-2.5 rounded-xl border border-slate-200 text-[#101828] hover:bg-slate-50 focus:outline-none">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Home</a>
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Services</a>
+      <a href="#why-us" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Why SRA Digital</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-[#101828] hover:bg-slate-50">Contact</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="openWebsiteModal('General Inquiry')"
+          class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#00C8F0] text-[#101828] font-bold text-base shadow-cyan-glow">
+          Create Your Own Website
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO / LANDING SECTION (Clean Pure White + Concentric Rings Aesthetic)
+  ====================================================================== -->
+  <section id="home" class="relative overflow-hidden bg-white hero-rings pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        
+        <!-- Brand Logo Emblem + Tagline Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#101828]/5 border border-slate-200/80 mb-7">
+          <span class="w-2 h-2 rounded-full bg-[#00C8F0] animate-ping"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-[0.2em] text-[#101828] uppercase">
+            GROW BEYOND LIMITS
+          </span>
+          <span class="w-2 h-2 rounded-full bg-[#00C8F0]"></span>
+        </div>
+
+        <!-- Primary Headline featuring the Bengali Call-to-Action -->
+        <h1 class="font-bengali text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#101828] leading-[1.22] tracking-tight mb-5">
+          আপনার ব্যবসার উন্নয়নে আজই করুন
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#007BFF] to-[#00C8F0]">স্মার্ট বিনিয়োগ</span>
+        </h1>
+
+        <!-- English Subheadline -->
+        <p class="text-base sm:text-xl text-[#8995A7] font-medium max-w-2xl mx-auto leading-relaxed mb-9">
+          We empower ambitious brands with high-converting <span class="text-[#101828] font-semibold">Websites</span>, memorable <span class="text-[#101828] font-semibold">Branding</span>, <span class="text-[#101828] font-semibold">AI Video Creation</span>, targeted <span class="text-[#101828] font-semibold">Boosting</span>, and <span class="text-[#101828] font-semibold">Message Automation</span>.
+        </p>
+
+        <!-- Primary & Secondary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <button
+            type="button"
+            onclick="openWebsiteModal('Hero CTA')"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-base shadow-cyan-glow transition-all transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Create Your Own Website</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <a
+            href="#services"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#101828] hover:bg-[#1D2939] text-white font-semibold text-base transition-all">
+            <span>Explore Our Services</span>
+          </a>
+
+          <a
+            href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20would%20like%20to%20discuss%20growing%20my%20business."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-slate-50 text-[#101828] border border-slate-200 font-semibold text-base transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>WhatsApp Us</span>
+          </a>
+        </div>
+
+        <!-- Quick Pill Badges for the 5 Core Services in Short (Matches Cover Banner Aesthetic) -->
+        <div class="pt-4">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#8995A7] mb-4">
+            Our 5 Core Growth Pillars — Click to Jump
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onclick="jumpToService('service-1')"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+              <span>1. Branding</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToService('service-2')"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+              </svg>
+              <span>2. Website</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToService('service-3')"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>3. AI Video Creation</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToService('service-4')"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+              <span>4. Boosting</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToService('service-5')"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#00C8F0] shadow-sm text-sm font-semibold text-[#101828] transition-all hover:-translate-y-0.5 cursor-pointer">
+              <svg class="w-4 h-4 text-[#00C8F0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+              <span>5. Message Automation</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SRA DIGITAL — 5 CORE SERVICES SECTION (Deep Navy Contrast Section)
+  ====================================================================== -->
+  <section id="services" class="py-20 sm:py-28 bg-[#101828] text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase mb-3">
+            SRA Digital — 5 Core Services
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Everything You Need to <span class="text-[#00C8F0]">Grow Beyond Limits</span>
+          </h2>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Core Services">
+          <button type="button" data-filter="all" class="service-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#00C8F0] text-[#101828] transition-all cursor-pointer">
+            All Services (5)
+          </button>
+          <button type="button" data-filter="branding" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
+            01. Branding
+          </button>
+          <button type="button" data-filter="web" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
+            02. Website
+          </button>
+          <button type="button" data-filter="video" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
+            03. AI Video
+          </button>
+          <button type="button" data-filter="ads" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
+            04. Boosting
+          </button>
+          <button type="button" data-filter="automation" class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D2939] text-[#8995A7] hover:text-white transition-all cursor-pointer">
+            05. Automation
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Core Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <!-- SERVICE 01: Branding & Identity -->
+        <article id="service-1" data-category="branding" class="service-card group bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">01 / BRANDING</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
+              01. Branding &amp; Identity
+            </h3>
+            <p class="text-sm font-medium text-[#00C8F0] mb-5">
+              Build a memorable brand.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Logo and brand identity</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Brand guidelines</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Business cards and stationery</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Social media brand kits</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Brand strategy</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">Branding</strong></span>
+            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Branding%20%26%20Identity." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
+              Inquire →
+            </a>
+          </div>
+        </article>
+
+        <!-- SERVICE 02: Website & Web Development (Highlighted with Create Your Own Website trigger) -->
+        <article id="service-2" data-category="web" class="service-card group bg-gradient-to-b from-[#1D2939] to-[#162235] border-2 border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-cyan-glow">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0] text-[#101828] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold tracking-widest text-[#101828] bg-[#00C8F0] px-3 py-1 rounded-full">02 / WEBSITE</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2">
+              02. Website &amp; Web Development
+            </h3>
+            <p class="text-sm font-medium text-[#00C8F0] mb-5">
+              Establish your digital presence.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Business websites</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>E-commerce websites</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Landing pages</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Portfolio websites</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Custom web applications</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Domain and hosting</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-slate-700/80">
+            <button
+              type="button"
+              onclick="openWebsiteModal('Website & Web Development Card')"
+              class="w-full py-3 px-4 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <span>Create Your Own Website</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- SERVICE 03: AI-Powered Ad & Video Creation -->
+        <article id="service-3" data-category="video" class="service-card group bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">03 / AI VIDEO</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
+              03. AI-Powered Ad &amp; Video Creation
+            </h3>
+            <p class="text-sm font-medium text-[#00C8F0] mb-5">
+              Create attention-grabbing promotional content.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>AI-generated advertisement videos</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>AI product commercials</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Promotional reels and shorts</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>AI-generated product visuals</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Motion graphics</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Ad creatives and campaign content</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">AI Video Creation</strong></span>
+            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20AI-Powered%20Ad%20%26%20Video%20Creation." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
+              Inquire →
+            </a>
+          </div>
+        </article>
+
+        <!-- SERVICE 04: Digital Advertising & Campaign Management -->
+        <article id="service-4" data-category="ads" class="service-card group bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">04 / BOOSTING</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
+              04. Digital Advertising &amp; Campaign Management
+            </h3>
+            <p class="text-sm font-medium text-[#00C8F0] mb-5">
+              Reach the right audience and generate results.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Facebook and Instagram Ads</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Google Ads</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>YouTube Ads</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Lead generation campaigns</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Sales and conversion campaigns</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Retargeting and campaign optimization</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">Boosting</strong></span>
+            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Digital%20Advertising%20%26%20Boosting." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
+              Inquire →
+            </a>
+          </div>
+        </article>
+
+        <!-- SERVICE 05: Business Automation & AI Solutions -->
+        <article id="service-5" data-category="automation" class="service-card group md:col-span-2 lg:col-span-2 bg-[#1D2939]/80 border border-slate-800 hover:border-[#00C8F0]/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold tracking-widest text-[#8995A7] bg-[#101828] px-3 py-1 rounded-full">05 / AUTOMATION</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#00C8F0] transition-colors">
+              05. Business Automation &amp; AI Solutions
+            </h3>
+            <p class="text-sm font-medium text-[#00C8F0] mb-5">
+              Make business operations smarter.
+            </p>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>WhatsApp automation</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>AI chatbots</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Customer support automation</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Lead management systems</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>CRM integration</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Workflow automation</span>
+              </li>
+              <li class="flex items-start gap-2.5 sm:col-span-2">
+                <span class="text-[#00C8F0] mt-0.5">✓</span>
+                <span>Automated email and notifications</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-[#8995A7]">In short: <strong class="text-white">Message Automation</strong></span>
+            <a href="https://wa.me/8801411614563?text=Hello%20SRA%20Digital!%20I%20am%20interested%20in%20Business%20%26%20Message%20Automation." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#00C8F0] hover:underline">
+              Inquire →
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. WHY SRA DIGITAL & BENGALI CALL-TO-ACTION BANNER (Pure White Section)
+  ====================================================================== -->
+  <section id="why-us" class="py-20 sm:py-24 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase">Why Choose SRA Digital</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#101828] mt-2 mb-4">
+          One Agency. Complete Digital Ecosystem.
+        </h2>
+        <p class="text-[#8995A7] text-base sm:text-lg">
+          Instead of juggling multiple freelancers, SRA Digital connects your brand identity, website, AI-powered ads, and automated messaging into one seamless growth engine.
+        </p>
+      </div>
+
+      <!-- 4 Simple Growth Steps -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-bold text-lg text-[#101828] mb-2">Brand &amp; Web Foundation</h3>
+          <p class="text-sm text-[#8995A7] leading-relaxed">We craft a standout visual identity and launch a fast, conversion-focused website tailored to your goals.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-bold text-lg text-[#101828] mb-2">AI-Powered Creatives</h3>
+          <p class="text-sm text-[#8995A7] leading-relaxed">Scroll-stopping AI commercials, reels, and product visuals built to maximize attention and lower ad costs.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-bold text-lg text-[#101828] mb-2">Precision Boosting</h3>
+          <p class="text-sm text-[#8995A7] leading-relaxed">Data-driven campaigns across Facebook, Instagram, Google, and YouTube that turn clicks into customers.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-[#101828] text-[#00C8F0] font-extrabold flex items-center justify-center mb-4">04</div>
+          <h3 class="font-bold text-lg text-[#101828] mb-2">24/7 Smart Automation</h3>
+          <p class="text-sm text-[#8995A7] leading-relaxed">Instant WhatsApp &amp; Messenger AI chatbots that qualify leads, answer questions, and close sales while you sleep.</p>
+        </div>
+      </div>
+
+      <!-- High-Contrast Bengali CTA Banner -->
+      <div class="rounded-3xl bg-[#101828] p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-card">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#00C8F0]/15 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-[0.2em] text-[#00C8F0] uppercase mb-2">
+              SRA Digital • Grow Beyond Limits
+            </span>
+            <h3 class="font-bengali text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
+              আপনার ব্যবসার উন্নয়নে আজই করুন স্মার্ট বিনিয়োগ
+            </h3>
+            <p class="text-[#8995A7] text-sm sm:text-base max-w-xl">
+              Start building your custom website or launch a full digital growth strategy with our expert team today.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-3.5 shrink-0">
+            <button
+              type="button"
+              onclick="openWebsiteModal('CTA Banner')"
+              class="w-full sm:w-auto px-7 py-4 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm sm:text-base shadow-cyan-glow transition-all cursor-pointer">
+              Create Your Own Website
+            </button>
+            <a
+              href="https://wa.me/8801411614563"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base transition-all">
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CONTACT & SOCIAL SECTION
+  ====================================================================== -->
+  <section id="contact" class="py-20 bg-slate-50/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold tracking-[0.22em] text-[#00C8F0] uppercase">Get In Touch</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#101828] mt-2 mb-3">
+          Let’s Build Something Extraordinary
+        </h2>
+        <p class="text-[#8995A7] text-base">
+          Reach out directly via WhatsApp, Email, or Facebook—or launch our website builder form to get started right away.
+        </p>
+      </div>
+
+      <!-- Direct Contact Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-14">
+        
+        <!-- WhatsApp Card -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#101828]">WhatsApp Direct</h3>
+            <p class="text-sm text-[#8995A7] mt-1 mb-4">Fastest response for consultations &amp; quotes.</p>
+            <p class="text-base font-extrabold text-[#101828] tracking-wide mb-5">01411614563</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="https://wa.me/8801411614563" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-[#101828] hover:bg-[#1D2939] text-white text-xs font-bold text-center transition-colors">
+              Message Now
+            </a>
+            <button type="button" onclick="copyText('01411614563', 'WhatsApp number copied!')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-semibold transition-colors cursor-pointer" title="Copy Number">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Email Card -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-[#00C8F0]/15 text-[#00C8F0] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#101828]">Official Email</h3>
+            <p class="text-sm text-[#8995A7] mt-1 mb-4">Send project briefs, RFPs, or partnership inquiries.</p>
+            <p class="text-sm font-extrabold text-[#101828] break-all mb-5">mail.sradigital@gmail.com</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="mailto:mail.sradigital@gmail.com" class="flex-1 py-2.5 px-4 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs font-bold text-center transition-colors">
+              Send Email
+            </a>
+            <button type="button" onclick="copyText('mail.sradigital@gmail.com', 'Email address copied!')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-[#00C8F0] text-[#101828] text-xs font-semibold transition-colors cursor-pointer" title="Copy Email">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Facebook & Social Channels Card -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#101828]">Social Communities</h3>
+            <p class="text-sm text-[#8995A7] mt-1 mb-4">Follow our latest campaigns, reels &amp; case studies.</p>
+            <p class="text-sm font-bold text-[#101828] mb-5">facebook.com/sradigital</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <!-- Active Facebook Link -->
+            <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold text-center transition-colors">
+              Visit Facebook
+            </a>
+            <!-- Instagram Blank Placeholder Icon (Ready for link later) -->
+            <a href="#" onclick="showToast('Instagram link will be added soon!'); return false;" aria-label="Instagram (Coming Soon)" title="Instagram — Coming Soon" class="p-2.5 rounded-xl border border-dashed border-slate-300 text-[#8995A7] hover:text-[#101828] hover:border-[#00C8F0] transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <!-- YouTube Blank Placeholder Icon (Ready for link later) -->
+            <a href="#" onclick="showToast('YouTube channel link will be added soon!'); return false;" aria-label="YouTube (Coming Soon)" title="YouTube — Coming Soon" class="p-2.5 rounded-xl border border-dashed border-slate-300 text-[#8995A7] hover:text-[#101828] hover:border-[#00C8F0] transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"></path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. FOOTER
+  ====================================================================== -->
+  <footer class="bg-[#101828] text-white pt-14 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-800">
+        
+        <!-- Footer Brand Identity -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="rotate(-12 24 67)"><rect x="13" y="48" width="22" height="38" rx="11" fill="#0B47B8" /></g>
+              <g transform="rotate(-12 49 58)"><rect x="38" y="30" width="22" height="56" rx="11" fill="#0088FF" /></g>
+              <g transform="rotate(-12 74 49)"><rect x="63" y="12" width="22" height="74" rx="11" fill="#00C8F0" /></g>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-white">SRA <span class="text-[#00C8F0]">Digital</span></span>
+            <p class="text-xs tracking-[0.22em] text-[#8995A7] uppercase mt-0.5">Grow Beyond Limits</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-[#8995A7]">
+          <a href="#home" class="hover:text-[#00C8F0] transition-colors">Home</a>
+          <a href="#services" class="hover:text-[#00C8F0] transition-colors">Services</a>
+          <a href="#why-us" class="hover:text-[#00C8F0] transition-colors">Why Us</a>
+          <a href="#contact" class="hover:text-[#00C8F0] transition-colors">Contact</a>
+          <button type="button" onclick="openWebsiteModal('Footer CTA')" class="text-[#00C8F0] font-bold hover:underline cursor-pointer">
+            Create Your Own Website
+          </button>
+        </div>
+
+        <!-- Social Icons Bar (Facebook Active + Blank Instagram & YouTube Slots) -->
+        <div class="flex items-center gap-3">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/sradigital/" target="_blank" rel="noopener noreferrer" aria-label="SRA Digital Facebook" class="w-10 h-10 rounded-full bg-[#1D2939] hover:bg-[#00C8F0] hover:text-[#101828] text-white flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+          </a>
+          <!-- Instagram (Blank placeholder icon to add URL later) -->
+          <a href="#" onclick="showToast('Instagram link coming soon!'); return false;" aria-label="Instagram Placeholder" title="Instagram (Link to be added)" class="w-10 h-10 rounded-full bg-[#1D2939]/60 border border-dashed border-slate-700 text-[#8995A7] hover:text-white flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <!-- YouTube (Blank placeholder icon to add URL later) -->
+          <a href="#" onclick="showToast('YouTube link coming soon!'); return false;" aria-label="YouTube Placeholder" title="YouTube (Link to be added)" class="w-10 h-10 rounded-full bg-[#1D2939]/60 border border-dashed border-slate-700 text-[#8995A7] hover:text-white flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8995A7]">
+        <p>© 2026 SRA Digital. All rights reserved.</p>
+        <p>Email: mail.sradigital@gmail.com • WhatsApp: 01411614563</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       7. "CREATE YOUR OWN WEBSITE" INTERACTIVE MODAL + MODULAR FORM SLOT
+  ====================================================================== -->
+  <div id="website-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div onclick="closeWebsiteModal()" class="modal-backdrop fixed inset-0 bg-[#101828]/80 backdrop-blur-sm"></div>
+
+    <!-- Modal Panel -->
+    <div class="modal-panel relative z-10 w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="bg-[#101828] px-6 sm:px-8 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.2em] text-[#00C8F0] uppercase">SRA Digital Web Studio</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+            Create Your Own Website
+          </h3>
+        </div>
+        <button type="button" onclick="closeWebsiteModal()" aria-label="Close modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        
+        <!-- Mode Switcher: Ready-to-Use Intake Form vs Custom Embed Slot Preview -->
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <p class="text-xs text-[#8995A7] font-medium">
+            Fill out your website requirements below to get started.
+          </p>
+          <button
+            type="button"
+            id="toggle-embed-slot-btn"
+            onclick="toggleEmbedSlotView()"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#00C8F0] text-[11px] font-bold text-[#101828] transition-colors cursor-pointer">
+            View Form Embed Slot
+          </button>
+        </div>
+
+        <!-- ===============================================================
+             MODULAR FORM CONTAINER: id="custom-website-form-embed"
+             Owner can paste Google Form / Typeform / Tally / Custom HTML Form
+             directly inside this container later.
+        ================================================================ -->
+        <div id="custom-website-form-embed">
+          <!-- ADD YOUR CUSTOM FORM EMBED CODE HERE -->
+          <!-- Example: Paste your <iframe> from Google Forms, Typeform, or Tally here and remove the starter form below -->
+
+          <!-- Starter Interactive Intake Form (Works immediately & sends via WhatsApp/Email) -->
+          <form id="starter-website-form" onsubmit="handleStarterFormSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Your Name *</label>
+                <input id="client-name" type="text" required placeholder="e.g. Tanvir Ahmed" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="business-name" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Business / Brand Name *</label>
+                <input id="business-name" type="text" required placeholder="e.g. Dhaka Fashion Hub" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="website-type" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Website Type *</label>
+                <select id="website-type" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm bg-white">
+                  <option value="Business Website">Business Website</option>
+                  <option value="E-commerce Website">E-commerce Website</option>
+                  <option value="Landing Page">Landing Page</option>
+                  <option value="Portfolio Website">Portfolio Website</option>
+                  <option value="Custom Web Application">Custom Web Application</option>
+                  <option value="Domain & Hosting Only">Domain &amp; Hosting Only</option>
+                </select>
+              </div>
+              <div>
+                <label for="client-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">WhatsApp / Phone Number *</label>
+                <input id="client-whatsapp" type="tel" required placeholder="e.g. 017XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="project-notes" class="block text-xs font-bold uppercase tracking-wider text-[#101828] mb-1.5">Project Details / Features Needed</label>
+              <textarea id="project-notes" rows="3" placeholder="Tell us about your pages, design preferences, or domain idea..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#00C8F0] focus:ring-2 focus:ring-[#00C8F0]/20 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+              <button type="submit" class="w-full sm:flex-1 py-3.5 px-6 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] font-extrabold text-sm shadow-cyan-glow transition-all cursor-pointer">
+                Submit &amp; Continue to WhatsApp
+              </button>
+              <button type="button" onclick="closeWebsiteModal()" class="w-full sm:w-auto py-3.5 px-6 rounded-full border border-slate-200 text-[#8995A7] hover:text-[#101828] font-semibold text-sm transition-colors cursor-pointer">
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          <!-- Custom Embed Developer Placeholder Box (Toggled via "View Form Embed Slot") -->
+          <div id="embed-placeholder-box" class="hidden rounded-2xl border-2 border-dashed border-[#00C8F0] bg-[#E6FAFE]/50 p-6 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#101828] text-[#00C8F0] mx-auto flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h4 class="text-base font-extrabold text-[#101828]">Custom Form Embed Slot Ready</h4>
+            <p class="text-xs sm:text-sm text-[#8995A7] max-w-md mx-auto leading-relaxed">
+              This container (<code class="px-1.5 py-0.5 rounded bg-white text-[#101828] font-mono text-xs">#custom-website-form-embed</code>) is structured for you to paste your <strong>Google Form, Typeform, Tally, or custom HTML form</strong> later.
+            </p>
+            <div class="text-left bg-[#101828] text-slate-300 rounded-xl p-3.5 font-mono text-[11px] overflow-x-auto">
+              &lt;!-- ADD YOUR CUSTOM FORM EMBED CODE HERE --&gt;<br/>
+              &lt;div id="custom-website-form-embed"&gt;<br/>
+              &nbsp;&nbsp;&lt;iframe src="YOUR_FORM_URL" width="100%" height="520"&gt;&lt;/iframe&gt;<br/>
+              &lt;/div&gt;
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#101828] text-white text-sm font-semibold shadow-2xl border border-[#00C8F0]/40">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#00C8F0]"></span>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT INTERACTIVITY
+  ====================================================================== -->
+  <script>
+    // 1. Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      hamburgerIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    });
+
+    // Close mobile menu when clicking a navigation link
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // 2. Smooth Jump & Highlight to Specific Service Card from Hero Pills
+    function jumpToService(serviceId) {
+      // Ensure "All Services" filter is active so the card is visible
+      filterServices('all');
+      const targetCard = document.getElementById(serviceId);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.remove('service-highlight');
+        void targetCard.offsetWidth; // trigger reflow
+        targetCard.classList.add('service-highlight');
+      }
+    }
+
+    // 3. Interactive Filter Tabs for the 5 Core Services
+    const filterButtons = document.querySelectorAll('.service-filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    function filterServices(category) {
+      filterButtons.forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        if (isMatch) {
+          btn.classList.add('bg-[#00C8F0]', 'text-[#101828]', 'font-bold');
+          btn.classList.remove('bg-[#1D2939]', 'text-[#8995A7]', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-[#00C8F0]', 'text-[#101828]', 'font-bold');
+          btn.classList.add('bg-[#1D2939]', 'text-[#8995A7]', 'font-semibold');
+        }
+      });
+
+      serviceCards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterServices(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // 4. "Create Your Own Website" Modal Controls
+    const websiteModal = document.getElementById('website-modal');
+    const starterForm = document.getElementById('starter-website-form');
+    const embedPlaceholderBox = document.getElementById('embed-placeholder-box');
+    const toggleEmbedBtn = document.getElementById('toggle-embed-slot-btn');
+    let showingEmbedPlaceholder = false;
+
+    function openWebsiteModal(source) {
+      // Close mobile menu if open
+      mobileMenu.classList.add('hidden');
+      hamburgerIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+
+      websiteModal.classList.remove('hidden');
+      websiteModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWebsiteModal() {
+      websiteModal.classList.add('hidden');
+      websiteModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !websiteModal.classList.contains('hidden')) {
+        closeWebsiteModal();
+      }
+    });
+
+    // Toggle between starter intake form and developer embed slot preview
+    function toggleEmbedSlotView() {
+      showingEmbedPlaceholder = !showingEmbedPlaceholder;
+      if (showingEmbedPlaceholder) {
+        starterForm.classList.add('hidden');
+        embedPlaceholderBox.classList.remove('hidden');
+        toggleEmbedBtn.textContent = 'Back to Intake Form';
+      } else {
+        starterForm.classList.remove('hidden');
+        embedPlaceholderBox.classList.add('hidden');
+        toggleEmbedBtn.textContent = 'View Form Embed Slot';
+      }
+    }
+
+    // Handle starter website form submission (formats inquiry and opens WhatsApp)
+    function handleStarterFormSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const business = document.getElementById('business-name').value.trim();
+      const type = document.getElementById('website-type').value;
+      const phone = document.getElementById('client-whatsapp').value.trim();
+      const notes = document.getElementById('project-notes').value.trim();
+
+      const message = `Hello SRA Digital! I want to create my own website.%0A%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Business:* ${encodeURIComponent(business)}%0A` +
+        `*Website Type:* ${encodeURIComponent(type)}%0A` +
+        `*Contact:* ${encodeURIComponent(phone)}%0A` +
+        (notes ? `*Details:* ${encodeURIComponent(notes)}` : '');
+
+      showToast('Redirecting to SRA Digital WhatsApp...');
+      closeWebsiteModal();
+      window.open(`https://wa.me/8801411614563?text=${message}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // 5. Clipboard Copy & Toast Helper (No alert() used)
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
