@@ -13,6 +13,9 @@ const KEY = Deno.env.get("GEMINI_API_KEY");
 const SYSTEM =
   "You write short, honest copy for a personal portfolio website. Use only facts the person gave you and never invent employers, numbers, awards, grades or links. Write in the first person, in simple, warm, professional English (use another language only if the facts are written in it). If the item already has a draft, improve it instead of ignoring it. Reply with the final text only: no quotes, headings, markdown, bullet points or emojis. Refuse nothing silently: if the request is not portfolio copy, reply with an empty string.";
 
+const SYSTEM_JSON =
+  "You help fill in a personal portfolio website. Reply with one valid JSON object only, no markdown. Write in the first person in simple, warm, professional English. Never invent employers, awards, grades, numbers or links. Keep every value the person already gave.";
+
 // Add your live domain(s) here to stop other websites from calling this function from a browser.
 const ALLOWED_ORIGINS: string[] = []; // e.g. ["https://sradigital.com"]
 
@@ -30,8 +33,14 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "POST only" }), { status: 405, headers });
   if (!KEY) return new Response(JSON.stringify({ error: "GEMINI_API_KEY is not set" }), { status: 500, headers });
 
-  let prompt = "";
-  try { prompt = String((await req.json()).prompt ?? ""); } catch { /* fall through */ }
+  let prompt = "", image = "", wantJson = false;
+  try {
+    const body = await req.json();
+    prompt = String(body.prompt ?? "");
+    image = String(body.image ?? "").slice(0, 2_000_000); // optional picture as a data URL
+    wantJson = body.json === true;
+  } catch { /* fall through */ }
+  const img = /^data:(image\/[\w+.-]+);base64,(.+)$/.exec(image);
   prompt = prompt.trim().slice(0, 6000);
   if (!prompt) return new Response(JSON.stringify({ error: "Missing prompt" }), { status: 400, headers });
 
@@ -39,10 +48,10 @@ Deno.serve(async (req) => {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      systemInstruction: { parts: [{ text: wantJson ? SYSTEM_JSON : SYSTEM }] },
+      contents: [{ role: "user", parts: [{ text: prompt }, ...(img ? [{ inlineData: { mimeType: img[1], data: img[2] } }] : [])] }],
       // Low thinking: faster replies, and thinking does not eat up the space for the text.
-      generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } },
+      generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" }, ...(wantJson ? { responseMimeType: "application/json" } : {}) },
     }),
   });
   if (!res.ok) {
