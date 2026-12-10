@@ -3951,7 +3951,12 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
 
       const isImageData = sub.logo_data && (sub.logo_data.startsWith('data:image') || sub.logo_data.startsWith('http'));
       const logoHtml = isImageData
-        ? `<img src="${escapeHtml(sub.logo_data)}" alt="Client Logo" class="w-20 h-20 object-contain rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-1" />`
+        ? `<div class="flex flex-wrap items-center gap-4">
+             <img src="${escapeHtml(sub.logo_data)}" alt="Client Logo" class="w-24 h-24 object-contain rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-1.5 shadow-sm" />
+             <button type="button" onclick="downloadClientLogoFile('${escapeHtml(String(sub.id))}')" class="px-3.5 py-2 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs font-extrabold cursor-pointer">
+               ⬇ Download ${wType === 'portfolio' ? 'Photo' : 'Logo'}
+             </button>
+           </div>`
         : `<span class="text-slate-700 dark:text-slate-200">${escapeHtml(sub.logo_data || 'N/A')}</span>`;
 
       const renderKeyValGrid = (obj) => {
@@ -4164,6 +4169,51 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
       showToast('Downloaded filled submission (JSON)!');
     }
 
+    async function downloadClientLogoFile(id) {
+      const sub = cachedSubmissions.find(s => String(s.id) === String(id));
+      if (!sub || !sub.logo_data) {
+        showToast('No logo or photo data available for this submission.');
+        return;
+      }
+      const data = sub.logo_data;
+      const safeName = (sub.business_name || 'client').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+
+      if (data.startsWith('data:image')) {
+        const mimeMatch = data.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,/);
+        const mimeType = mimeMatch ? mimeMatch[1] : 'image/png';
+        let ext = mimeType.split('/')[1] || 'png';
+        if (ext === 'svg+xml') ext = 'svg';
+        if (ext === 'jpeg') ext = 'jpg';
+
+        const a = document.createElement('a');
+        a.href = data;
+        a.download = `${safeName}-logo.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Logo / Photo downloaded!');
+      } else if (data.startsWith('http')) {
+        try {
+          const resp = await fetch(data);
+          const blob = await resp.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${safeName}-logo.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Logo / Photo downloaded!');
+        } catch (e) {
+          window.open(data, '_blank', 'noopener,noreferrer');
+          showToast('Opened logo link in new tab.');
+        }
+      } else {
+        showToast('Client requested SRA Digital to generate a logo (no file uploaded).');
+      }
+    }
+
     function downloadFilledSubmissionHTML(id) {
       const sub = cachedSubmissions.find(s => String(s.id) === String(id));
       if (!sub) return;
@@ -4174,7 +4224,7 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
         Name: sub.business_name,
         Category_Or_Niche: sub.business_category,
         Logo_Option: sub.logo_option,
-        Logo_Data: sub.logo_data || '—',
+        Logo_Or_Photo: sub.logo_data || '—',
         Email: sub.business_email || '—',
         Phone: sub.business_phone || '—',
         ...(wType === 'business' ? {
@@ -4185,17 +4235,18 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
         } : {})
       };
 
+      const safeName = (sub.business_name || 'client').replace(/[^a-z0-9]/gi, '_').toLowerCase();
       const htmlDoc = buildPrintableFormDocument(
         `${sub.business_name} — SRA Digital Client Brief`,
         `Token ID: ${sub.token_code} • Type: ${wType.toUpperCase()} • Submitted: ${new Date(sub.created_at || Date.now()).toLocaleString()}`,
         mandatoryObj,
         sub.recommended_data || {},
         sub.good_to_provide_data || {},
-        false
+        false,
+        safeName
       );
-      const safeName = (sub.business_name || 'client').replace(/[^a-z0-9]/gi, '_').toLowerCase();
       triggerFileDownload(`SRA-Filled-${safeName}-${sub.token_code}.html`, htmlDoc, 'text/html');
-      showToast('Downloaded filled submission (HTML/Print)!');
+      showToast('Downloaded filled submission with embedded logo!');
     }
 
     function downloadAllSubmissionsCSV() {
@@ -4227,15 +4278,36 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
       showToast('Exported all submissions to CSV!');
     }
 
-    function buildPrintableFormDocument(title, subtitle, mandatoryObj, recObj, goodObj, isBlank) {
+    function buildPrintableFormDocument(title, subtitle, mandatoryObj, recObj, goodObj, isBlank, safeFilePrefix = 'client') {
       const renderSectionTable = (heading, obj) => {
         const rows = Object.entries(obj || {}).map(([k, v]) => {
           const label = escapeHtml(k.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()));
-          const valStr = isBlank
-            ? (v ? `<span style="color:#64748b;font-style:italic;">${escapeHtml(String(v))}</span>` : '<div style="height:22px;border-bottom:1px dashed #cbd5e1;"></div>')
-            : escapeHtml(String(v || '—'));
+          const rawVal = String(v || '');
+          const isImageAsset = !isBlank && (rawVal.startsWith('data:image') || /^https?:\/\/.+\.(png|jpg|jpeg|webp|svg|gif)(\?.*)?$/i.test(rawVal) || (k === 'Logo_Or_Photo' && rawVal.startsWith('http')));
+
+          let valStr = '';
+          if (isBlank) {
+            valStr = v
+              ? `<span style="color:#64748b;font-style:italic;">${escapeHtml(rawVal)}</span>`
+              : '<div style="height:22px;border-bottom:1px dashed #cbd5e1;"></div>';
+          } else if (isImageAsset) {
+            const safeImgSrc = escapeHtml(rawVal);
+            valStr = `
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <img src="${safeImgSrc}" alt="Client Logo / Photo" style="max-width:140px;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:12px;padding:6px;background:#ffffff;" />
+                <div>
+                  <a href="${safeImgSrc}" download="${escapeHtml(safeFilePrefix)}-logo.png" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#00C8F0;color:#101828;text-decoration:none;font-weight:800;font-size:11px;padding:8px 14px;border-radius:99px;">
+                    ⬇ Download Logo / Photo
+                  </a>
+                </div>
+              </div>
+            `;
+          } else {
+            valStr = escapeHtml(rawVal || '—');
+          }
+
           return `<tr>
-            <td style="width:34%;padding:10px 12px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;font-size:12px;color:#101828;">${label}</td>
+            <td style="width:34%;padding:10px 12px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;font-size:12px;color:#101828;vertical-align:top;">${label}</td>
             <td style="padding:10px 12px;border:1px solid #e2e8f0;font-size:12px;color:#1e293b;word-break:break-word;">${valStr}</td>
           </tr>`;
         }).join('');
