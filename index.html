@@ -110,6 +110,21 @@
     .pf .pf-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .pf .pf-drop:focus-within { outline: 3px solid #00C8F0; }
     .pf .pf-portrait .pf-drop { aspect-ratio: 4/5; max-width: 240px; border-radius: 12px; }
+    .pf [hidden], .pf-nav[hidden] { display: none; }
+    .pf-pick { max-width: 860px; margin: 0 auto; padding: 20px; background: #fff; color: #101828; border: 0; border-radius: 14px; }
+    .pf-pick h2 { font-size: 1.4rem; font-weight: 700; }
+    .pf-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 16px 0; }
+    .pf-cats label { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border: 2px solid #cbd5e1; border-radius: 12px; cursor: pointer; }
+    .pf-cats label:has(:checked) { border-color: #00C8F0; background: #e0f7fd; color: #101828; }
+    .pf-cats small { display: block; opacity: .7; }
+    .pf-cats i { display: inline-block; width: 18px; height: 18px; margin: 6px 4px 0 0; border-radius: 50%; border: 1px solid #94a3b8; }
+    .pf-go { font-weight: 700; border-radius: 99px; padding: 11px 24px; background: #00C8F0; color: #101828; cursor: pointer; }
+    .pf-chosen { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pf-preview { position: relative; max-height: 460px; overflow: auto; margin: 0 0 18px; border: 1px solid #cbd5e1; border-radius: 12px; }
+    .pf-preview > div { overflow: hidden; }
+    .pf-preview iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .pf-preview p { padding: 16px; }
+    .dark .pf-pick { background: #101828; color: #fff; }
     .pf-error { background: #fee2e2; color: #991b1b; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
     .dark .pf section, .dark .pf-nav { background: #101828; color: #fff; }
     .dark .pf input, .dark .pf select, .dark .pf textarea { background: #1D2939; color: #fff; border-color: #334155; }
@@ -1430,8 +1445,18 @@
 
     <!-- Portfolio Intake Form Container -->
     <div id="portfolio-form-wrapper" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-      <nav id="pf-nav" class="pf-nav" aria-label="Form sections"></nav>
-      <form id="portfolio-intake-form" class="pf">
+      <div id="pf-picker" class="pf-pick">
+        <h2>Choose your website category</h2>
+        <p>Tech Enthusiast is selected by default. You can change it later without losing what you typed.</p>
+        <div id="pf-cats" class="pf-cats" role="radiogroup" aria-label="Website category"></div>
+        <button type="button" class="pf-go" onclick="pfShowForm()">Continue</button>
+      </div>
+      <div id="pf-chosen" class="pf pf-chosen" hidden>
+        <strong id="pf-chosen-name"></strong>
+        <button type="button" class="pf-btn pf-alt" onclick="pfShowPicker()">Change category</button>
+      </div>
+      <nav id="pf-nav" class="pf-nav" aria-label="Form sections" hidden></nav>
+      <form id="portfolio-intake-form" class="pf" hidden>
         <p class="pf-intro">Only the fields marked <em>Required</em> are needed. Skip anything else and we'll leave it off your website.</p>
         <div id="pf-sections"></div>
         <div id="portfolio-error-box" role="alert" class="pf-error" hidden></div>
@@ -2801,11 +2826,9 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
     // =========================================================================
     // [key, label, type or options, level (R required, r recommended, g good to have), placeholder]
 const PF_TITLES=['Student','Software & Web Developer','UI/UX & Graphic Designer','Digital Marketer & Consultant','Photographer & Videographer','Content Creator & Influencer','Creative Studio / Freelance Agency'];
-const PF_THEMES=['01. Tech Enthusiast','02. Nature Lover','03. Joyful & Energetic','04. Elegant & Sophisticated','05. Dreamy & Imaginative','06. Corporate & Professional','07. Minimal & Contemporary'];
 const PF_PAGES=[
 {id:'Home',note:'The first thing visitors see.',photo:true,fields:[
- ['name','Full name','text','R'],['title','Title',PF_TITLES,'R'],['theme','Website theme',PF_THEMES,'R'],
- ['photoStyle','Photo treatment',['Keep as it is','Change background to match website','Create and use an avatar'],'r'],
+ ['name','Full name','text','R'],['title','Title',PF_TITLES,'R'],['photoStyle','Photo treatment',['Keep as it is','Change background to match website','Create and use an avatar'],'r'],
  ['institution','Department and institution / company','text','r','CSE, University of Dhaka'],
  ['status','What are you open to?','text','g','Internships, freelance work'],
  ['tagline','Short motto','text','g','Learn continuously. Build thoughtfully.'],
@@ -2905,6 +2928,9 @@ function buildPortfolioForm() {
       nav.style.setProperty('--pf-top', document.querySelector('header').offsetHeight + 'px');
       s.scrollIntoView({ behavior: 'smooth' });
     } }));
+    const preview = pfEl('div', { className: 'pf-preview' });
+    preview.dataset.section = p.id.toLowerCase();
+    s.append(preview);
     if (p.photo) s.append(pfEl('div', { className: 'pf-portrait' }, pfEl('label', {}, 'Your photo', pfEl('small', { className: 'req', textContent: 'Required' })), pfUploader('Click to upload your photo')));
     if (p.repeat) {
       const list = pfEl('div');
@@ -2916,9 +2942,87 @@ function buildPortfolioForm() {
   pfDirty = false;
 }
 
+// Website category: picked first, then each form section shows that part of the chosen website.
+let pfTheme = 'tech-enthusiast';
+const pfPages = {}; // theme id -> downloaded template HTML
+const pfThemeInfo = () => PORTFOLIO_THEMES.find(t => t.id === pfTheme);
+
+function pfShowPicker() {
+  document.getElementById('pf-cats').replaceChildren(...PORTFOLIO_THEMES.map(t => {
+    const radio = pfEl('input', { type: 'radio', name: 'pf-category', value: t.id, checked: t.id === pfTheme, onchange: () => { pfTheme = t.id; } });
+    const dots = [t.colors.bg, t.colors.primary, t.colors.accent].map(c => { const i = pfEl('i'); i.style.background = c; return i; });
+    return pfEl('label', {}, radio, pfEl('span', {}, pfEl('b', { textContent: t.name }), pfEl('small', { textContent: t.mood }), ...dots));
+  }));
+  pfSetStep(false);
+}
+
+function pfSetStep(showForm) {
+  document.getElementById('pf-picker').hidden = showForm;
+  for (const id of ['pf-chosen', 'pf-nav', 'portfolio-intake-form']) document.getElementById(id).hidden = !showForm;
+}
+
+function pfShowForm() {
+  pfSetStep(true);
+  document.getElementById('pf-chosen-name').textContent = 'Category: ' + pfThemeInfo().name;
+  pfForm.querySelectorAll('.pf-preview').forEach(box => {
+    box.replaceChildren();
+    pfWatcher.unobserve(box);
+    pfWatcher.observe(box); // loads only when scrolled near
+  });
+  document.getElementById('portfolio-form-wrapper').scrollIntoView();
+}
+
+const pfWatcher = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  pfWatcher.unobserve(e.target);
+  pfLoadPreview(e.target);
+}), { rootMargin: '300px' });
+
+async function pfLoadPreview(box) {
+  const theme = pfThemeInfo(), url = new URL(`templates/${theme.number}-${theme.id}.html?v=3`, location.href).href;
+  box.replaceChildren(pfEl('p', { textContent: 'Loading preview...' }));
+  try {
+    const html = await (pfPages[theme.id] ||= fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
+    if (theme.id !== pfTheme) return;
+    const doc = new DOMParser().parseFromString(html, 'text/html'), id = box.dataset.section;
+    const parts = [doc.getElementById(id)];
+    if (id === 'home') parts.push(doc.querySelector('[aria-label="Quick Facts"]'));
+    const main = doc.createElement('main');
+    main.append(...parts.filter(Boolean));
+    doc.querySelectorAll('script').forEach(n => n.remove());
+    doc.body.replaceChildren(main);
+    doc.body.className = doc.body.className.replace(/min-h-\S+/g, '');
+    doc.head.prepend(Object.assign(doc.createElement('base'), { href: url }));
+
+    const frame = pfEl('iframe', { title: `${theme.name}: ${id} section sample`, tabIndex: -1 });
+    frame.setAttribute('sandbox', 'allow-same-origin');
+    const holder = pfEl('div', {}, frame);
+    const fit = () => {
+      const width = box.clientWidth, page = frame.contentDocument?.querySelector('main');
+      if (!width) return;
+      const base = width < 600 ? 390 : 1200, scale = width / base;
+      frame.style.width = base + 'px';
+      const height = page?.offsetHeight || 600;
+      frame.style.height = height + 'px';
+      frame.style.transform = `scale(${scale})`;
+      holder.style.height = height * scale + 'px';
+    };
+    frame.onload = () => {
+      fit();
+      new ResizeObserver(fit).observe(frame.contentDocument.querySelector('main'));
+    };
+    frame.srcdoc = '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+    box.replaceChildren(holder);
+    new ResizeObserver(fit).observe(box);
+  } catch {
+    delete pfPages[theme.id];
+    box.replaceChildren(pfEl('p', {}, 'The preview could not load. ', pfEl('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Open the sample website' })));
+  }
+}
+
 // Maps the form onto the existing website_submissions columns.
 function collectPortfolioOrder() {
-  const rec = {}, good = {}, columns = ['name', 'title', 'photoStyle', 'email', 'phone'];
+  const rec = { 'Website theme': `${pfThemeInfo().number}. ${pfThemeInfo().name}` }, good = {}, columns = ['name', 'title', 'photoStyle', 'email', 'phone'];
   const filled = (root, fields) => fields
     .map(([k, label, , level]) => ({ k, label, level, value: pfQ(`[data-k="${k}"]`, root)?.value.trim() }))
     .filter(f => f.value);
@@ -2992,6 +3096,8 @@ async function submitPortfolioForm(event) {
     }).catch(() => {});
   }
   buildPortfolioForm();
+  pfTheme = 'tech-enthusiast';
+  pfShowPicker();
   showSubmissionSuccess(payload, 'Portfolio Website');
 }
 
@@ -4107,6 +4213,7 @@ buildPortfolioForm();
 
     // Initialize Theme, Language & URL Hash Routing on Load
     window.addEventListener('DOMContentLoaded', () => {
+      pfShowPicker();
       applyTheme(currentTheme);
       renderReferenceThemesGrid();
 
