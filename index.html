@@ -129,6 +129,33 @@
     .dark .pf section, .dark .pf-nav { background: #101828; color: #fff; }
     .dark .pf input, .dark .pf select, .dark .pf textarea { background: #1D2939; color: #fff; border-color: #334155; }
     .dark .pf .pf-alt { background: #334155; color: #fff; }
+    /* Step-by-step (carousel) form */
+    .pf-progress { background: #fff; border-radius: 14px; padding: 14px 20px 16px; margin-bottom: 16px; scroll-margin-top: calc(var(--pf-top, 72px) + 8px); }
+    .pf-progress-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+    .pf-count { font-size: 1.6rem; font-weight: 800; color: #0e7490; line-height: 1.2; }
+    .pf-step-title { font-weight: 700; }
+    .pf-later { font-size: .85rem; color: #64748b; }
+    .pf-bar { display: flex; gap: 6px; margin-top: 10px; }
+    .pf .pf-seg { flex: 1; height: 8px; padding: 0; margin: 0; border: 0; border-radius: 99px; background: #e2e8f0; cursor: default; }
+    .pf .pf-seg.done { background: #00C8F0; cursor: pointer; }
+    .pf .pf-seg.now { background: #101828; }
+    .pf-steps { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .pf .pf-steps .pf-btn { padding: 12px 26px; margin: 0; }
+    .pf .pf-steps .pf-alt { background: #e2e8f0; }
+    .pf-in-fwd { animation: pfFwd .28s ease both; }
+    .pf-in-back { animation: pfBack .28s ease both; }
+    @keyframes pfFwd { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+    @keyframes pfBack { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .pf-in-fwd, .pf-in-back { animation: none; } }
+    .pf-review { background: #e0f7fd; color: #101828; border-radius: 14px; padding: 14px 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+    .pf-ai-note { display: block; margin: 4px 0 0 2px; font-size: .85rem; color: #64748b; }
+    .dark .pf-progress { background: #101828; color: #fff; }
+    .dark .pf-count { color: #00C8F0; }
+    .dark .pf-later, .dark .pf-ai-note { color: #8995A7; }
+    .dark .pf .pf-seg { background: #334155; }
+    .dark .pf .pf-seg.done { background: #00C8F0; }
+    .dark .pf .pf-seg.now { background: #fff; }
+    .dark .pf .pf-steps .pf-alt { background: #334155; color: #fff; }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-[#0B111E] text-[#101828] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-[#00C8F0] selection:text-[#101828]">
@@ -1457,10 +1484,25 @@
       </div>
       <nav id="pf-nav" class="pf-nav" aria-label="Form sections" hidden></nav>
       <form id="portfolio-intake-form" class="pf" hidden>
-        <p class="pf-intro">Only the fields marked <em>Required</em> are needed. Skip anything else and we'll leave it off your website.</p>
+        <div id="pf-progress" class="pf-progress" aria-live="polite">
+          <div class="pf-progress-top">
+            <span id="pf-count" class="pf-count">1/9</span>
+            <span id="pf-step-title" class="pf-step-title"></span>
+            <span class="pf-later">(Can be changed later)</span>
+          </div>
+          <div id="pf-bar" class="pf-bar" role="group" aria-label="Steps"></div>
+        </div>
+        <div id="pf-review" class="pf-review" hidden>
+          <span><b>All steps done.</b> This is your complete form. Check it, change anything you like, then submit.</span>
+          <button type="button" class="pf-btn pf-alt" onclick="pfBackToSteps()">← Back to steps</button>
+        </div>
         <div id="pf-sections"></div>
+        <div id="pf-steps" class="pf-steps">
+          <button id="pf-back" type="button" class="pf-btn pf-alt" onclick="pfBack()">← Back</button>
+          <button id="pf-next" type="button" class="pf-btn" onclick="pfNext()">Next →</button>
+        </div>
         <div id="portfolio-error-box" role="alert" class="pf-error" hidden></div>
-        <button id="submit-portfolio-btn" type="submit" class="pf-submit"><span>Submit my order</span></button>
+        <button id="submit-portfolio-btn" type="submit" class="pf-submit" hidden><span>Submit my order</span></button>
       </form>
     </div>
   </section>
@@ -2826,16 +2868,14 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
     // =========================================================================
     // [key, label, type or options, level (R required, r recommended, g good to have), placeholder]
 const PF_TITLES=['Student','Software & Web Developer','UI/UX & Graphic Designer','Digital Marketer & Consultant','Photographer & Videographer','Content Creator & Influencer','Creative Studio / Freelance Agency'];
+// Nine steps. Step 1 holds only the required details; the other steps are optional.
+// [key, label, type or options ('bio'/'desc'/'line' get a "Write it for me" button), level (R required, r recommended, g good to have), placeholder]
 const PF_PAGES=[
-{id:'Home',note:'The first thing visitors see.',photo:true,fields:[
- ['name','Full name','text','R'],['title','Title',PF_TITLES,'R'],['photoStyle','Photo treatment',['Keep as it is','Change background to match website','Create and use an avatar'],'r'],
- ['institution','Department and institution / company','text','r','CSE, University of Dhaka'],
- ['status','What are you open to?','text','g','Internships, freelance work'],
- ['tagline','Short motto','text','g','Learn continuously. Build thoughtfully.'],
- ['bio','Short bio','bio','r','Write your own, or press the button']]},
+{id:'Basics',title:'Your basics',note:'Only the required details. You can change everything later.',photo:true,preview:'home',fields:[
+ ['name','Full name','text','R'],['title','Title',PF_TITLES,'R'],['email','Email','email','R'],['phone','Phone','tel','R']]},
 {id:'Education',note:'Add your latest first.',repeat:'education',fields:[
  ['school','School, college or university','text','r'],['degree','Degree / group','text','r','BSc in CSE, or HSC Science'],
- ['years','Years','text','r','2024–2028'],['result','Result','text','g','GPA 5.00'],['details','What you studied','textarea','g']]},
+ ['years','Years','text','r','2024–2028'],['result','Result','text','g','GPA 5.00'],['details','What you studied','desc','g']]},
 {id:'Skills',note:'Separate items with commas.',fields:[
  ['skills','Core skills','text','r','Python, React, Video editing'],['tools','Software and tools','text','r','Figma, Git, Photoshop'],
  ['soft','Professional skills','text','g','Teamwork, Communication']]},
@@ -2846,9 +2886,15 @@ const PF_PAGES=[
 {id:'Projects',note:'Each box is one project card on your website. Click the blue area and your picture appears exactly there.',repeat:'projects',image:'Click to upload the project picture (wide screenshot works best)',fields:[
  ['name','Project name','text','r'],['category','Category','text','r','Web Application'],['role','Your role','text','r','UI design'],
  ['details','Description','desc','r'],['tags','Tools used','text','g','React, CSS'],['live','Live link','url','g'],['source','Source / case study link','url','g']]},
+{id:'Home',title:'About you',note:'The first thing visitors see. The AI writes from everything you filled in so far.',preview:null,fields:[
+ ['photoStyle','Photo treatment',['Keep as it is','Change background to match website','Create and use an avatar'],'r'],
+ ['institution','Department and institution / company','text','r','CSE, University of Dhaka'],
+ ['status','What are you open to?','text','g','Internships, freelance work'],
+ ['tagline','Short motto','line','g','Learn continuously. Build thoughtfully.'],
+ ['bio','Short bio','bio','r','Write your own, or press the button']]},
 {id:'Gallery',note:'Photos from study, work or events. Up to 5 look best.',repeat:'gallery',image:'Click to upload a photo',fields:[['caption','Caption','text','g','Presenting at a hackathon']]},
 {id:'Contact',note:'Shown on your website so people can reach you.',fields:[
- ['email','Email','email','R'],['phone','Phone','tel','R'],['whatsapp','WhatsApp number','tel','r'],['location','City, country','text','r'],
+ ['whatsapp','WhatsApp number','tel','r'],['location','City, country','text','r'],
  ['linkedin','LinkedIn link','url','r'],['github','GitHub / Behance link','url','r'],['social','Other social links','textarea','g'],
  ['cv','CV link (Google Drive etc.)','url','r'],['domain','Domain you already own','text','g'],['features','Special requests','textarea','g']]}
 ];
@@ -2860,30 +2906,115 @@ const pfEl = (tag, props = {}, ...kids) => { const n = Object.assign(document.cr
 const pfVal = k => (pfQ(`[data-k="${k}"]`)?.value || '').trim();
 let pfDirty = false;
 
-// Template text for now. Later, replace only the inside of this function with your AI API call.
-async function pfGenerateText(kind,d){
- if(kind==='bio'){
-  const role=d.title==='Student'?'a student':`working in the field of ${d.title}`;
-  return `I'm ${d.name}, ${role}${d.institution?` (${d.institution})`:''}.${d.skills?` My core skills include ${d.skills}.`:''} I enjoy learning, building useful things and working with others, and I'm open to new opportunities.`;
- }
- if(d.category!==undefined) return `${d.name} is a ${d.category||'project'} created to solve a practical need in a simple, user-friendly way.${d.role?` My role: ${d.role}.`:''}${d.tags?` Built with ${d.tags}.`:''}`;
- return `As ${d.role} at ${d.org||'the organisation'}, I took on practical responsibilities, worked with a team and strengthened my skills.`;
+// ---------------------------------------------------------------------------
+// Gemini: "Write it for me" buttons (bio, motto, education, experience, projects)
+// ---------------------------------------------------------------------------
+// The API key must NOT be put in this page: anyone can view-source and use it.
+// Keep it on the server in the Supabase Edge Function "sra-gemini" (see supabase/functions/sra-gemini).
+const PF_GEMINI = {
+  model: 'gemini-3.6-flash',
+  proxyUrl: SUPABASE_REST_URL.replace('/rest/v1', '/functions/v1/sra-gemini'),
+  directKey: '' // Quick local test only. Leave empty on the live website.
+};
+const PF_AI_SYSTEM = 'You write short, honest copy for a personal portfolio website. Use only facts the person gave you and never invent employers, numbers, awards, grades or links. Write in the first person, in simple, warm, professional English (use another language only if the facts are written in it). If the item already has a draft, improve it instead of ignoring it. Reply with the final text only: no quotes, headings, markdown, bullet points or emojis.';
+const PF_AI_TASK = {
+  bio: 'Write a short bio for the Home section: 2 to 3 sentences, at most 60 words.',
+  tagline: 'Write one short personal motto, at most 10 words.',
+  project: 'Write the description of this project: 2 to 3 sentences, at most 50 words. Say what it is, what problem it solves and what the person did.',
+  experience: 'Describe what the person did in this role: 2 to 3 sentences, at most 50 words.',
+  education: 'Describe what the person studied: 1 to 2 sentences, at most 35 words.'
+};
+const PF_AI_SCOPE = { education: 'education', experience: 'experience', projects: 'project' };
+// The one thing each kind cannot work without, and the message when it is missing.
+const PF_AI_NEED = {
+  bio: [p => p.name, 'Enter your full name first (step 1).'],
+  tagline: [p => p.name, 'Enter your full name first (step 1).'],
+  project: [c => c.name, 'Enter the project name first.'],
+  experience: [c => c.role, 'Enter the role first.'],
+  education: [c => c.school || c.degree, 'Enter the school or degree first.']
+};
+
+// Everything the person has filled so far, from every step.
+function pfProfile() {
+  const p = {};
+  ['name', 'title', 'institution', 'status', 'skills', 'tools', 'soft', 'location'].forEach(k => { const v = pfVal(k); if (v) p[k] = v; });
+  for (const [id, key] of [['Education', 'education'], ['Experience', 'experience'], ['Projects', 'projects'], ['Achievements', 'achievements']]) {
+    const items = [...pfForm.querySelectorAll(`#pf-${id} .pf-card`)]
+      .map(card => Object.fromEntries([...card.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()]).filter(([, v]) => v)))
+      .filter(o => Object.keys(o).length).slice(0, 6);
+    if (items.length) p[key] = items;
+  }
+  return p;
 }
 
-function pfField([k, label, type, level, ph], get) {
+function pfPrompt(kind, current, profile) {
+  const clip = (k, v) => typeof v === 'string' ? v.slice(0, 300) : v;
+  return `${PF_AI_TASK[kind]}\n\nWhat the person has told us so far (JSON):\n${JSON.stringify(profile, clip)}\n\nThe item to write (JSON, may contain a draft):\n${JSON.stringify(current, clip)}`.slice(0, 6000);
+}
+
+async function pfAskGemini(prompt) {
+  const direct = !!PF_GEMINI.directKey;
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const res = await fetch(direct
+      ? `https://generativelanguage.googleapis.com/v1beta/models/${PF_GEMINI.model}:generateContent`
+      : PF_GEMINI.proxyUrl, {
+      method: 'POST', signal: ctrl.signal,
+      headers: direct ? { 'Content-Type': 'application/json', 'x-goog-api-key': PF_GEMINI.directKey } : { 'Content-Type': 'application/json' },
+      body: JSON.stringify(direct
+        ? { systemInstruction: { parts: [{ text: PF_AI_SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: 'low' } } }
+        : { prompt })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const text = (data.text ?? (data.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('')).trim();
+    if (!text) throw new Error('empty reply');
+    return text.replace(/^["“]|["”]$/g, '');
+  } finally { clearTimeout(timer); }
+}
+
+// Simple fallback used only when Gemini cannot be reached.
+function pfTemplateText(kind, c, p) {
+  if (kind === 'bio') {
+    const role = p.title === 'Student' ? 'a student' : `a ${p.title}`;
+    return `I'm ${p.name}, ${role}${p.institution ? ` (${p.institution})` : ''}.${p.skills ? ` My core skills include ${p.skills}.` : ''} I enjoy learning, building useful things and working with others, and I'm open to new opportunities.`;
+  }
+  if (kind === 'tagline') return 'Learn continuously. Build thoughtfully.';
+  if (kind === 'project') return `${c.name} is a ${c.category || 'project'} created to solve a practical need in a simple, user-friendly way.${c.role ? ` My role: ${c.role}.` : ''}${c.tags ? ` Built with ${c.tags}.` : ''}`;
+  if (kind === 'education') return `I studied ${c.degree || 'my course'} at ${c.school || 'my school'}, building a strong foundation and practical skills.`;
+  return `As ${c.role} at ${c.org || 'the organisation'}, I took on practical responsibilities, worked with a team and strengthened my skills.`;
+}
+
+async function pfGenerateText(kind, current, profile) {
+  try { return { text: await pfAskGemini(pfPrompt(kind, current, profile)), ai: true }; }
+  catch (err) { console.warn('Gemini unavailable:', err); return { text: pfTemplateText(kind, current, profile), ai: false }; }
+}
+
+function pfAiButton(input, k, scope, get) {
+  const kind = k === 'bio' ? 'bio' : k === 'tagline' ? 'tagline' : PF_AI_SCOPE[scope];
+  const note = pfEl('small', { className: 'pf-ai-note' });
+  const btn = pfEl('button', { type: 'button', className: 'pf-btn pf-alt', textContent: '✨ Write it for me', onclick: async () => {
+    const current = get(), profile = pfProfile(), [need, msg] = PF_AI_NEED[kind];
+    if (!need(kind === 'bio' || kind === 'tagline' ? profile : current)) return alert(msg);
+    if (input.value && !confirm('Replace what you have written? The AI will improve it.')) return;
+    current[k] = input.value.trim();
+    btn.disabled = true; btn.textContent = 'Writing…'; note.textContent = '';
+    const r = await pfGenerateText(kind, current, profile);
+    input.value = r.text; input.dispatchEvent(new Event('input', { bubbles: true }));
+    note.textContent = r.ai ? 'Written by AI from what you filled in. Please read it and edit freely.' : 'AI is not available right now, so a simple draft was used. Please edit it.';
+    btn.disabled = false; btn.textContent = '✨ Write it for me';
+  } });
+  return [btn, note];
+}
+
+function pfField([k, label, type, level, ph], get, scope) {
   let input;
   if (Array.isArray(type)) input = pfEl('select', {}, ...type.map(t => pfEl('option', { textContent: t })));
   else if (['textarea', 'bio', 'desc'].includes(type)) input = pfEl('textarea', { rows: 3 });
-  else input = pfEl('input', { type });
+  else input = pfEl('input', { type: type === 'line' ? 'text' : type });
   input.dataset.k = k; input.required = level === 'R'; if (ph) input.placeholder = ph;
   const wrap = pfEl('div', {}, pfEl('label', {}, label, pfEl('small', { textContent: PF_LEVEL[level], className: level === 'R' ? 'req' : '' }), input));
-  if (type === 'bio' || type === 'desc') wrap.append(pfEl('button', { type: 'button', className: 'pf-btn pf-alt', textContent: 'Write it for me', onclick: async () => {
-    const d = get();
-    if (!(type === 'bio' ? d.name : (d.name || d.role))) return alert(type === 'bio' ? 'Enter your full name first.' : 'Enter the name or role first.');
-    if (input.value && !confirm('Replace what you have written?')) return;
-    input.value = await pfGenerateText(type, d);
-    pfDirty = true;
-  } }));
+  if (['bio', 'desc', 'line'].includes(type)) wrap.append(...pfAiButton(input, k, scope, get));
   return wrap;
 }
 
@@ -2914,7 +3045,7 @@ function pfCard(page, list) {
   const c = pfEl('div', { className: 'pf-card' }), body = pfEl('div', { className: 'pf-body' });
   const get = () => Object.fromEntries([...body.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()]));
   if (page.image) c.append(pfUploader(page.image));
-  body.append(...page.fields.map(f => pfField(f, get)), pfEl('button', { type: 'button', className: 'pf-btn pf-alt', textContent: 'Remove', onclick: () => c.remove() }));
+  body.append(...page.fields.map(f => pfField(f, get, page.repeat)), pfEl('button', { type: 'button', className: 'pf-btn pf-alt', textContent: 'Remove', onclick: () => c.remove() }));
   c.append(body); list.append(c);
 }
 
@@ -2922,25 +3053,102 @@ function buildPortfolioForm() {
   const nav = document.getElementById('pf-nav'), host = document.getElementById('pf-sections');
   nav.replaceChildren(); host.replaceChildren();
   for (const p of PF_PAGES) {
-    const s = pfEl('section', { id: 'pf-' + p.id }, pfEl('h2', { textContent: p.id }), pfEl('p', { textContent: p.note }));
+    const s = pfEl('section', { id: 'pf-' + p.id }, pfEl('h2', { textContent: p.title || p.id }), pfEl('p', { textContent: p.note }));
     // Buttons rather than #links, so the site's own address is left alone.
-    nav.append(pfEl('button', { type: 'button', textContent: p.id, onclick: () => {
+    nav.append(pfEl('button', { type: 'button', textContent: p.title || p.id, onclick: () => {
       nav.style.setProperty('--pf-top', document.querySelector('header').offsetHeight + 'px');
       s.scrollIntoView({ behavior: 'smooth' });
     } }));
-    const preview = pfEl('div', { className: 'pf-preview' });
-    preview.dataset.section = p.id.toLowerCase();
-    s.append(preview);
+    const previewOf = p.preview === undefined ? p.id.toLowerCase() : p.preview; // null = no sample for this step
+    if (previewOf) {
+      const preview = pfEl('div', { className: 'pf-preview' });
+      preview.dataset.section = previewOf;
+      s.append(preview);
+    }
     if (p.photo) s.append(pfEl('div', { className: 'pf-portrait' }, pfEl('label', {}, 'Your photo', pfEl('small', { className: 'req', textContent: 'Required' })), pfUploader('Click to upload your photo')));
     if (p.repeat) {
       const list = pfEl('div');
       s.append(list, pfEl('button', { type: 'button', className: 'pf-btn', textContent: '+ Add another', onclick: () => pfCard(p, list) }));
       pfCard(p, list);
-    } else s.append(...p.fields.map(f => pfField(f, () => ({ name: pfVal('name'), title: pfVal('title'), institution: pfVal('institution'), skills: pfVal('skills') }))));
+    } else s.append(...p.fields.map(f => pfField(f, () => ({ [f[0]]: pfVal(f[0]) }), 'home')));
     host.append(s);
   }
   pfDirty = false;
+  pfStep = 0; pfMode = 'wizard';
+  pfRender(1);
 }
+
+// ---------------------------------------------------------------------------
+// Carousel: one step at a time, then the complete form for a final check.
+// ---------------------------------------------------------------------------
+let pfStep = 0, pfMode = 'wizard'; // 'wizard' | 'final'
+const pfSections = () => [...pfForm.querySelectorAll('#pf-sections > section')];
+
+function pfStepHasData(sec) {
+  return [...sec.querySelectorAll('input[data-k], textarea[data-k]')].some(i => i.value.trim()) ||
+    [...sec.querySelectorAll('img')].some(i => i.getAttribute('src'));
+}
+
+function pfRender(dir = 1) {
+  const wizard = pfMode === 'wizard';
+  // Steps ask "About you" late so the AI has more to work with; the complete form shows it second, as on the website.
+  const about = pfQ('#pf-Home');
+  pfQ(wizard ? '#pf-Gallery' : '#pf-Education').before(about);
+  const nav = document.getElementById('pf-nav'), navHome = [...nav.children].find(b => b.textContent === 'About you');
+  nav.children[1].before(navHome);
+  const secs = pfSections(), n = secs.length;
+  pfForm.noValidate = wizard; // wizard checks each step itself; the final form uses the browser's checks
+  secs.forEach((sec, i) => {
+    sec.hidden = wizard && i !== pfStep;
+    sec.classList.remove('pf-in-fwd', 'pf-in-back');
+    if (wizard && i === pfStep) { void sec.offsetWidth; sec.classList.add(dir < 0 ? 'pf-in-back' : 'pf-in-fwd'); }
+  });
+  for (const id of ['pf-progress', 'pf-steps']) document.getElementById(id).hidden = !wizard;
+  document.getElementById('pf-review').hidden = wizard;
+  document.getElementById('submit-portfolio-btn').hidden = wizard;
+  document.getElementById('pf-nav').hidden = wizard || document.getElementById('pf-picker').hidden === false;
+  if (!wizard) return;
+  const page = PF_PAGES[pfStep];
+  document.getElementById('pf-count').textContent = `${pfStep + 1}/${n}`;
+  document.getElementById('pf-step-title').textContent = page.title || page.id;
+  document.getElementById('pf-bar').replaceChildren(...secs.map((_, i) => pfEl('button', {
+    type: 'button', className: 'pf-seg' + (i < pfStep ? ' done' : i === pfStep ? ' now' : ''),
+    title: PF_PAGES[i].title || PF_PAGES[i].id, disabled: i > pfStep, tabIndex: i < pfStep ? 0 : -1,
+    onclick: () => { if (i < pfStep) { pfStep = i; pfRender(-1); pfScrollTop(); } }
+  })));
+  document.getElementById('pf-back').style.visibility = pfStep ? 'visible' : 'hidden';
+  const last = pfStep === n - 1, required = page.fields?.some(f => f[3] === 'R') || page.photo;
+  document.getElementById('pf-next').textContent = last ? 'Finish →' : (!required && !pfStepHasData(secs[pfStep]) ? 'Skip →' : 'Next →');
+}
+
+function pfScrollTop() {
+  pfForm.style.setProperty('--pf-top', document.querySelector('header').offsetHeight + 'px');
+  document.getElementById('pf-progress').scrollIntoView({ behavior: 'smooth' });
+}
+
+function pfValidateStep(sec) {
+  for (const i of sec.querySelectorAll('[data-k]')) if (!i.checkValidity()) { i.reportValidity(); return false; }
+  if (sec.querySelector('.pf-portrait') && !pfQ('img', sec.querySelector('.pf-portrait')).getAttribute('src')) {
+    alert('Please upload your photo.'); return false;
+  }
+  return true;
+}
+
+function pfNext() {
+  const secs = pfSections();
+  if (!pfValidateStep(secs[pfStep])) return;
+  if (pfStep < secs.length - 1) { pfStep++; pfRender(1); }
+  else { pfMode = 'final'; pfRender(1); }
+  pfScrollTop();
+}
+function pfBack() { if (pfStep > 0) { pfStep--; pfRender(-1); pfScrollTop(); } }
+function pfBackToSteps() { pfMode = 'wizard'; pfStep = pfSections().length - 1; pfRender(-1); pfScrollTop(); }
+// Keep the step buttons ("Skip" / "Next") in step with what has been typed.
+pfForm.addEventListener('input', () => {
+  if (pfMode !== 'wizard') return;
+  const page = PF_PAGES[pfStep], last = pfStep === PF_PAGES.length - 1, required = page.fields?.some(f => f[3] === 'R') || page.photo;
+  document.getElementById('pf-next').textContent = last ? 'Finish →' : (!required && !pfStepHasData(pfSections()[pfStep]) ? 'Skip →' : 'Next →');
+});
 
 // Website category: picked first, then each form section shows that part of the chosen website.
 let pfTheme = 'tech-enthusiast';
@@ -2958,7 +3166,8 @@ function pfShowPicker() {
 
 function pfSetStep(showForm) {
   document.getElementById('pf-picker').hidden = showForm;
-  for (const id of ['pf-chosen', 'pf-nav', 'portfolio-intake-form']) document.getElementById(id).hidden = !showForm;
+  for (const id of ['pf-chosen', 'portfolio-intake-form']) document.getElementById(id).hidden = !showForm;
+  pfRender(1); // also decides whether the section menu shows (final form only)
 }
 
 function pfShowForm() {
@@ -3074,6 +3283,7 @@ function showPortfolioError(message, payload) {
 
 async function submitPortfolioForm(event) {
   event.preventDefault();
+  if (pfMode === 'wizard') return pfNext(); // Enter key moves to the next step
   document.getElementById('portfolio-error-box').hidden = true;
   const payload = collectPortfolioOrder();
   if (!payload.business_name) return showPortfolioError('Please enter your full name.');
