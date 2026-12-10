@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRA Digital — Portfolio website order form</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#101828}
+header{background:#101828;color:#fff;padding:20px}header b{color:#00C8F0}
+nav{position:sticky;top:0;z-index:2;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:10px}
+nav a{white-space:nowrap;color:#101828;text-decoration:none;padding:5px 12px;border:1px solid #cbd5e1;border-radius:99px}
+main{max-width:860px;margin:auto;padding:12px}
+section{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;scroll-margin-top:60px}
+h2{margin:0}h2+p{margin:2px 0 14px;color:#64748b}
+label{display:block;margin:10px 0;font-weight:600}
+label small{font-weight:400;color:#64748b;margin-left:6px}label small.req{color:#b91c1c}
+input,select,textarea{display:block;width:100%;font:inherit;font-weight:400;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:9px 18px;background:#00C8F0;color:#101828;cursor:pointer}
+button.alt{background:#e2e8f0;margin-top:6px}
+.card{border:2px solid #cbd5e1;border-radius:14px;overflow:hidden;margin:12px 0}
+.card .body{padding:4px 14px 12px}
+.drop{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:16/9;background:#e0f7fd;cursor:pointer;margin:0;overflow:hidden;position:relative}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:3px solid #101828}
+.portrait .drop{aspect-ratio:4/5;max-width:240px;border-radius:12px}
+</style>
+</head>
+<body>
+<header><div>SRA <b>Digital</b></div><h1>Order your portfolio website</h1>
+Only the fields marked <em>Required</em> are needed. Skip anything else and we'll leave it off your website.</header>
+<nav id="nav"></nav>
+<main><form id="form"></form></main>
+
+<script>
+// [key, label, type or options, level (R required, r recommended, g good to have), placeholder]
+const TITLES=['Student','Software & Web Developer','UI/UX & Graphic Designer','Digital Marketer & Consultant','Photographer & Videographer','Content Creator & Influencer','Creative Studio / Freelance Agency'];
+const THEMES=['01. Tech Enthusiast','02. Nature Lover','03. Joyful & Energetic','04. Elegant & Sophisticated','05. Dreamy & Imaginative','06. Corporate & Professional','07. Minimal & Contemporary'];
+const PAGES=[
+{id:'Home',note:'The first thing visitors see.',photo:true,fields:[
+ ['name','Full name','text','R'],['title','Title',TITLES,'R'],['theme','Website theme',THEMES,'R'],
+ ['photoStyle','Photo treatment',['Keep as it is','Change background to match website','Create and use an avatar'],'r'],
+ ['institution','Department and institution / company','text','r','CSE, University of Dhaka'],
+ ['status','What are you open to?','text','g','Internships, freelance work'],
+ ['tagline','Short motto','text','g','Learn continuously. Build thoughtfully.'],
+ ['bio','Short bio','bio','r','Write your own, or press the button']]},
+{id:'Education',note:'Add your latest first.',repeat:'education',fields:[
+ ['school','School, college or university','text','r'],['degree','Degree / group','text','r','BSc in CSE, or HSC Science'],
+ ['years','Years','text','r','2024–2028'],['result','Result','text','g','GPA 5.00'],['details','What you studied','textarea','g']]},
+{id:'Skills',note:'Separate items with commas.',fields:[
+ ['skills','Core skills','text','r','Python, React, Video editing'],['tools','Software and tools','text','r','Figma, Git, Photoshop'],
+ ['soft','Professional skills','text','g','Teamwork, Communication']]},
+{id:'Experience',note:'Jobs, internships, volunteering, competitions you joined.',repeat:'experience',fields:[
+ ['role','Role','text','r'],['org','Organisation and place','text','r'],['years','When','text','r','2025–Present'],['details','What you did','desc','g']]},
+{id:'Achievements',note:'Awards, results and certificates.',repeat:'achievements',fields:[
+ ['what','Award or certificate','text','g'],['by','Given by','text','g'],['year','Year','text','g'],['link','Proof link','url','g']]},
+{id:'Projects',note:'Each box is one project card on your website. Click the blue area and your picture appears exactly there.',repeat:'projects',image:'Click to upload the project picture (wide screenshot works best)',fields:[
+ ['name','Project name','text','r'],['category','Category','text','r','Web Application'],['role','Your role','text','r','UI design'],
+ ['details','Description','desc','r'],['tags','Tools used','text','g','React, CSS'],['live','Live link','url','g'],['source','Source / case study link','url','g']]},
+{id:'Gallery',note:'Photos from study, work or events. Up to 5 look best.',repeat:'gallery',image:'Click to upload a photo',fields:[['caption','Caption','text','g','Presenting at a hackathon']]},
+{id:'Contact',note:'Shown on your website so people can reach you.',fields:[
+ ['email','Email','email','R'],['phone','Phone','tel','R'],['whatsapp','WhatsApp number','tel','r'],['location','City, country','text','r'],
+ ['linkedin','LinkedIn link','url','r'],['github','GitHub / Behance link','url','r'],['social','Other social links','textarea','g'],
+ ['cv','CV link (Google Drive etc.)','url','r'],['domain','Domain you already own','text','g'],['features','Special requests','textarea','g']]}
+];
+
+const $=(s,el=document)=>el.querySelector(s);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const val=k=>($(`[data-k="${k}"]`)?.value||'').trim();
+const LEVEL={R:'Required',r:'Recommended, optional',g:'Good to have, optional'};
+
+// Template text for now. Later, replace only the inside of this function with your AI API call.
+async function generateText(kind,d){
+ if(kind==='bio'){
+  const role=d.title==='Student'?'a student':`working in the field of ${d.title}`;
+  return `I'm ${d.name}, ${role}${d.institution?` (${d.institution})`:''}.${d.skills?` My core skills include ${d.skills}.`:''} I enjoy learning, building useful things and working with others, and I'm open to new opportunities.`;
+ }
+ if(d.category!==undefined) return `${d.name} is a ${d.category||'project'} created to solve a practical need in a simple, user-friendly way.${d.role?` My role: ${d.role}.`:''}${d.tags?` Built with ${d.tags}.`:''}`;
+ return `As ${d.role} at ${d.org||'the organisation'}, I took on practical responsibilities, worked with a team and strengthened my skills.`;
+}
+
+function field([k,label,type,level,ph],get){
+ let input;
+ if(Array.isArray(type)) input=el('select',{},...type.map(t=>el('option',{textContent:t})));
+ else if(['textarea','bio','desc'].includes(type)) input=el('textarea',{rows:3});
+ else input=el('input',{type});
+ input.dataset.k=k; input.required=level==='R'; if(ph) input.placeholder=ph;
+ const wrap=el('div',{},el('label',{},label,el('small',{textContent:LEVEL[level],className:level==='R'?'req':''}),input));
+ if(type==='bio'||type==='desc') wrap.append(el('button',{type:'button',className:'alt',textContent:'Write it for me',onclick:async()=>{
+  const d=get();
+  const need=type==='bio'?d.name:(d.name||d.role);
+  if(!need) return alert(type==='bio'?'Enter your full name first.':'Enter the name or role first.');
+  if(input.value && !confirm('Replace what you have written?')) return;
+  input.value=await generateText(type,d);
+ }}));
+ return wrap;
+}
+
+function uploader(text){
+ const img=el('img',{hidden:true,alt:'Your uploaded picture'}), hint=el('span',{textContent:text});
+ const file=el('input',{type:'file',accept:'image/*'});
+ file.onchange=async()=>{
+  if(!file.files[0]) return;
+  try{
+   const bmp=await createImageBitmap(file.files[0]), s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+   const c=el('canvas',{width:bmp.width*s,height:bmp.height*s});
+   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+   img.src=c.toDataURL('image/webp',.85); img.hidden=false;
+  }catch{alert('That file could not be read. Please use a JPG, PNG or WEBP picture.')}
+ };
+ return el('label',{className:'drop'},hint,img,file);
+}
+
+function card(page,list){
+ const c=el('div',{className:'card'}), body=el('div',{className:'body'});
+ const get=()=>Object.fromEntries([...body.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]));
+ if(page.image) c.append(uploader(page.image));
+ body.append(...page.fields.map(f=>field(f,get)),el('button',{type:'button',className:'alt',textContent:'Remove',onclick:()=>c.remove()}));
+ c.append(body); list.append(c);
+}
+
+for(const p of PAGES){
+ $('#nav').append(el('a',{href:'#'+p.id,textContent:p.id}));
+ const s=el('section',{id:p.id},el('h2',{textContent:p.id}),el('p',{textContent:p.note}));
+ if(p.photo) s.append(el('div',{className:'portrait'},el('label',{},'Your photo',el('small',{className:'req',textContent:'Required'})),uploader('Click to upload your photo')));
+ if(p.repeat){
+  const list=el('div'); list.dataset.group=p.repeat;
+  s.append(list,el('button',{type:'button',textContent:'+ Add another',onclick:()=>card(p,list)}));
+  card(p,list);
+ }else s.append(...p.fields.map(f=>field(f,()=>({name:val('name'),title:val('title'),institution:val('institution'),skills:val('skills')}))));
+ $('#form').append(s);
+}
+$('#form').append(el('section',{},el('button',{textContent:'Download my order file'}),el('p',{textContent:'Then send the downloaded file to mail.sradigital@gmail.com or WhatsApp 01411614563.'})));
+
+let dirty=false;
+$('#form').oninput=()=>dirty=true;
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+
+$('#form').onsubmit=e=>{
+ e.preventDefault();
+ if(!$('.portrait img').getAttribute('src')){alert('Please upload your photo.');$('#Home').scrollIntoView();return}
+ const out=el('div');
+ const add=(root,fields)=>fields.forEach(([k,label])=>{const v=$(`[data-k="${k}"]`,root)?.value.trim();if(v)out.append(el('p',{},el('b',{textContent:label+': '}),v))});
+ const pic=root=>{const i=$('img',root);if(i?.getAttribute('src'))out.append(el('img',{src:i.src,width:320}))};
+ for(const p of PAGES){
+  const s=$('#'+p.id);
+  out.append(el('h2',{textContent:p.id}));
+  if(p.photo)pic($('.portrait',s));
+  if(!p.repeat){add(s,p.fields);continue}
+  s.querySelectorAll('.card').forEach((c,n)=>{
+   const filled=[...c.querySelectorAll('[data-k]')].some(i=>i.value.trim())||$('img',c)?.getAttribute('src');
+   if(filled){out.append(el('h3',{textContent:'Item '+(n+1)}));pic(c);add(c,p.fields)}
+  });
+ }
+ const a=el('a',{download:`SRA-order-${val('name').replace(/\W+/g,'-')||'client'}.html`,
+  href:URL.createObjectURL(new Blob(['<meta charset="UTF-8"><body style="font-family:sans-serif;white-space:pre-wrap">'+out.innerHTML],{type:'text/html'}))});
+ a.click(); dirty=false;
+};
+</script>
+</body>
+</html>
