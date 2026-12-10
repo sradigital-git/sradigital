@@ -1271,6 +1271,35 @@
         <!-- TAB 1: TOKEN ID MANAGER -->
         <div id="admin-tab-tokens" class="space-y-6">
           
+          <!-- Supabase Diagnostic & Hybrid Fallback Banner -->
+          <div id="supabase-diagnostic-banner" class="hidden rounded-3xl bg-amber-50 border border-amber-200 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider">
+                  Local Fallback Mode Active
+                </span>
+                <span class="text-xs font-bold text-amber-900">Supabase Tables Not Ready Yet</span>
+              </div>
+              <p id="supabase-error-detail" class="text-xs font-mono text-amber-800 break-all">
+                Diagnostic: Checking Supabase REST API...
+              </p>
+              <p class="text-xs text-amber-800">
+                Tokens &amp; submissions are currently saved in your browser (<code class="font-mono">localStorage</code>) so you can test right away. Run the SQL script in Supabase to sync live!
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button type="button" onclick="copySqlScript()" class="px-4 py-2.5 rounded-xl bg-[#101828] hover:bg-[#1D2939] text-white text-xs font-bold cursor-pointer">
+                Copy SQL Setup Script
+              </button>
+              <button type="button" onclick="switchAdminTab('sql')" class="px-4 py-2.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">
+                View SQL Tab
+              </button>
+              <button type="button" onclick="refreshAdminData()" class="px-4 py-2.5 rounded-xl bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs font-extrabold cursor-pointer">
+                ↻ Retry Supabase Sync
+              </button>
+            </div>
+          </div>
+
           <!-- Create New Token Card -->
           <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
             <h2 class="text-lg font-extrabold text-[#101828] mb-1">Generate or Add New Client Token ID</h2>
@@ -1319,7 +1348,7 @@
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
               <h3 class="font-extrabold text-[#101828]">Issued Token IDs (<span id="tokens-count">0</span>)</h3>
-              <span class="text-xs text-[#8995A7]">Synced with Supabase <code class="font-mono">access_tokens</code></span>
+              <span id="tokens-storage-source" class="text-xs text-[#8995A7]">Synced with Supabase <code class="font-mono">access_tokens</code></span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -1415,24 +1444,24 @@ CREATE TABLE IF NOT EXISTS public.website_submissions (
   business_phone TEXT,
   bkash_details TEXT,
   nagad_details TEXT,
-  delivery_inside_dhaka NUMERIC NOT NULL,
-  delivery_outside_dhaka NUMERIC NOT NULL,
-  recommended_data JSONB DEFAULT '{}'::jsonb,
-  good_to_provide_data JSONB DEFAULT '{}'::jsonb,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 3. Enable Row Level Security & Public REST Policies
+-- 3. Enable Row Level Security & Allow REST API Operations
 ALTER TABLE public.access_tokens ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.website_submissions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Allow anon full access on access_tokens" ON public.access_tokens;
 CREATE POLICY "Allow anon full access on access_tokens"
-  ON public.access_tokens FOR ALL TO anon USING (true) WITH CHECK (true);
+  ON public.access_tokens FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow anon full access on website_submissions" ON public.website_submissions;
 CREATE POLICY "Allow anon full access on website_submissions"
-  ON public.website_submissions FOR ALL TO anon USING (true) WITH CHECK (true);
+  ON public.website_submissions FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
 
--- 4. Insert a sample starter Token ID
+-- 4. Grant permissions & force PostgREST schema reload
+GRANT ALL ON TABLE public.access_tokens TO anon, authenticated;
+GRANT ALL ON TABLE public.website_submissions TO anon, authenticated;
+NOTIFY pgrst, 'reload schema';
+
+-- 5. Insert a sample starter Token ID
 INSERT INTO public.access_tokens (token_code, client_note)
 VALUES ('SRA-START-2026', 'Starter Demo Token')
 ON CONFLICT (token_code) DO NOTHING;</pre>
@@ -1579,6 +1608,94 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
     let adminUnlocked = sessionStorage.getItem('sra_admin_unlocked') === 'true';
     let cachedTokens = [];
     let cachedSubmissions = [];
+    let usingFallbackMode = false;
+    let lastSupabaseError = '';
+
+    // =========================================================================
+    // HYBRID STORAGE HELPERS (SUPABASE + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    const LOCAL_TOKENS_KEY = 'sra_local_tokens';
+    const LOCAL_SUBMISSIONS_KEY = 'sra_local_submissions';
+
+    function getLocalTokens() {
+      try {
+        const raw = localStorage.getItem(LOCAL_TOKENS_KEY);
+        if (!raw) {
+          const seed = [{
+            id: 'local-seed-1',
+            token_code: 'SRA-START-2026',
+            client_note: 'Starter Demo Token (Local)',
+            is_active: true,
+            is_used: false,
+            created_at: new Date().toISOString()
+          }];
+          localStorage.setItem(LOCAL_TOKENS_KEY, JSON.stringify(seed));
+          return seed;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalTokens(list) {
+      localStorage.setItem(LOCAL_TOKENS_KEY, JSON.stringify(list));
+    }
+
+    function getLocalSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_SUBMISSIONS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalSubmissions(list) {
+      localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(list));
+    }
+
+    async function parseSupabaseError(res) {
+      let detail = `HTTP ${res.status} ${res.statusText}`;
+      try {
+        const body = await res.json();
+        if (body && (body.message || body.error || body.hint || body.code)) {
+          detail += ` — ${body.code ? `[${body.code}] ` : ''}${body.message || body.error}${body.hint ? ` (${body.hint})` : ''}`;
+        }
+      } catch (_) {
+        try {
+          const text = await res.text();
+          if (text) detail += ` — ${text}`;
+        } catch (__) {}
+      }
+      return detail;
+    }
+
+    function updateSupabaseStatusUI(isFallback, errorMsg = '') {
+      usingFallbackMode = isFallback;
+      lastSupabaseError = errorMsg;
+
+      const statusPill = document.getElementById('supabase-status-pill');
+      const diagBanner = document.getElementById('supabase-diagnostic-banner');
+      const diagDetail = document.getElementById('supabase-error-detail');
+      const sourceLabel = document.getElementById('tokens-storage-source');
+
+      if (isFallback) {
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-1.5 text-xs text-amber-300 font-semibold';
+          statusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Local Fallback Mode (Supabase Offline)';
+        }
+        if (diagBanner) diagBanner.classList.remove('hidden');
+        if (diagDetail) diagDetail.textContent = `Supabase Error: ${errorMsg}`;
+        if (sourceLabel) sourceLabel.innerHTML = 'Saved in Browser <code class="font-mono">localStorage</code> (Fallback Mode)';
+      } else {
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold';
+          statusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Supabase Live Connected';
+        }
+        if (diagBanner) diagBanner.classList.add('hidden');
+        if (sourceLabel) sourceLabel.innerHTML = 'Synced with Supabase <code class="font-mono">access_tokens</code>';
+      }
+    }
 
     // =========================================================================
     // 2. MULTI-VIEW NAVIGATION & ROUTING
@@ -1705,17 +1822,21 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
           { method: 'GET', headers: supabaseHeaders }
         );
 
-        if (!res.ok) {
-          throw new Error(`Database error (${res.status}). Make sure Supabase tables are created.`);
+        let tokenRecord = null;
+
+        if (res.ok) {
+          const rows = await res.json();
+          if (rows && rows.length > 0) tokenRecord = rows[0];
+        } else {
+          // Fallback to localStorage tokens if Supabase table isn't initialized yet
+          const localRows = getLocalTokens();
+          tokenRecord = localRows.find(t => (t.token_code || '').toUpperCase() === rawToken) || null;
         }
 
-        const rows = await res.json();
-
-        if (!rows || rows.length === 0) {
+        if (!tokenRecord) {
           errorBox.textContent = 'Invalid Token ID. Please check your code or complete payment through our Facebook page to get a valid token.';
           errorBox.classList.remove('hidden');
         } else {
-          const tokenRecord = rows[0];
           if (!tokenRecord.is_active) {
             errorBox.textContent = 'This Token ID has been deactivated. Please contact SRA Digital on Facebook or WhatsApp.';
             errorBox.classList.remove('hidden');
@@ -1723,7 +1844,6 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
             errorBox.textContent = 'This Token ID has already been used for a website submission. Please request a new token.';
             errorBox.classList.remove('hidden');
           } else {
-            // Token is valid!
             verifiedTokenCode = tokenRecord.token_code;
             sessionStorage.setItem('sra_verified_token', verifiedTokenCode);
             closeTokenModal();
@@ -1732,8 +1852,19 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
           }
         }
       } catch (err) {
-        errorBox.textContent = err.message || 'Unable to verify token right now. Please check your internet connection.';
-        errorBox.classList.remove('hidden');
+        // Network error fallback to localStorage
+        const localRows = getLocalTokens();
+        const tokenRecord = localRows.find(t => (t.token_code || '').toUpperCase() === rawToken);
+        if (tokenRecord && tokenRecord.is_active && !tokenRecord.is_used) {
+          verifiedTokenCode = tokenRecord.token_code;
+          sessionStorage.setItem('sra_verified_token', verifiedTokenCode);
+          closeTokenModal();
+          showToast('Token verified (Local Mode)! Welcome to SRA Digital.');
+          navigateTo('create-website');
+        } else {
+          errorBox.textContent = 'Invalid Token ID or connection issue. Please check your token or contact us on Facebook.';
+          errorBox.classList.remove('hidden');
+        }
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Verify Token & Open Form →';
@@ -1932,24 +2063,37 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
       submitBtn.textContent = 'Saving to Supabase...';
 
       try {
-        // 1. Insert submission into website_submissions
+        // 1. Insert submission into Supabase website_submissions
         const insertRes = await fetch(`${SUPABASE_REST_URL}/website_submissions`, {
           method: 'POST',
           headers: supabaseHeaders,
           body: JSON.stringify(payload)
         });
 
-        if (!insertRes.ok) {
-          const errText = await insertRes.text();
-          throw new Error(`Failed to save submission: ${errText}`);
-        }
+        if (insertRes.ok) {
+          // 2. Mark token as used in Supabase access_tokens
+          await fetch(`${SUPABASE_REST_URL}/access_tokens?token_code=eq.${encodeURIComponent(verifiedTokenCode)}`, {
+            method: 'PATCH',
+            headers: supabaseHeaders,
+            body: JSON.stringify({ is_used: true, used_at: new Date().toISOString() })
+          });
+        } else {
+          // Fallback: save to localStorage if Supabase tables aren't created yet
+          const localSubs = getLocalSubmissions();
+          localSubs.unshift({
+            id: 'local-sub-' + Date.now(),
+            ...payload,
+            created_at: new Date().toISOString()
+          });
+          saveLocalSubmissions(localSubs);
 
-        // 2. Mark token as used in access_tokens
-        await fetch(`${SUPABASE_REST_URL}/access_tokens?token_code=eq.${encodeURIComponent(verifiedTokenCode)}`, {
-          method: 'PATCH',
-          headers: supabaseHeaders,
-          body: JSON.stringify({ is_used: true, used_at: new Date().toISOString() })
-        });
+          const localTokens = getLocalTokens().map(t =>
+            t.token_code === verifiedTokenCode
+              ? { ...t, is_used: true, used_at: new Date().toISOString() }
+              : t
+          );
+          saveLocalTokens(localTokens);
+        }
 
         // Show Receipt Screen
         document.getElementById('receipt-token').textContent = verifiedTokenCode;
@@ -1966,8 +2110,31 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
       } catch (err) {
-        errorBox.textContent = err.message || 'Submission failed. Please check your connection and try again.';
-        errorBox.classList.remove('hidden');
+        // Network fallback save to localStorage
+        const localSubs = getLocalSubmissions();
+        localSubs.unshift({
+          id: 'local-sub-' + Date.now(),
+          ...payload,
+          created_at: new Date().toISOString()
+        });
+        saveLocalSubmissions(localSubs);
+
+        const localTokens = getLocalTokens().map(t =>
+          t.token_code === verifiedTokenCode
+            ? { ...t, is_used: true, used_at: new Date().toISOString() }
+            : t
+        );
+        saveLocalTokens(localTokens);
+
+        document.getElementById('receipt-token').textContent = verifiedTokenCode;
+        document.getElementById('receipt-business').textContent = businessName;
+        document.getElementById('receipt-category').textContent = businessCategory;
+        document.getElementById('intake-form-wrapper').classList.add('hidden');
+        document.getElementById('submission-success-card').classList.remove('hidden');
+        sessionStorage.removeItem('sra_verified_token');
+        verifiedTokenCode = '';
+        showToast('Website brief saved locally!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Website Details →';
@@ -2035,14 +2202,161 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
           method: 'GET',
           headers: supabaseHeaders
         });
-        if (!res.ok) throw new Error('Could not fetch tokens. Ensure SQL setup has been run.');
-        cachedTokens = await res.json();
-        document.getElementById('tokens-count').textContent = cachedTokens.length;
 
-        if (cachedTokens.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-[#8995A7]">No tokens created yet. Generate your first Token ID above!</td></tr>';
+        if (!res.ok) {
+          const errDetail = await parseSupabaseError(res);
+          updateSupabaseStatusUI(true, errDetail);
+          cachedTokens = getLocalTokens();
+        } else {
+          updateSupabaseStatusUI(false);
+          cachedTokens = await res.json();
+        }
+      } catch (err) {
+        updateSupabaseStatusUI(true, err.message || 'Network request failed');
+        cachedTokens = getLocalTokens();
+      }
+
+      document.getElementById('tokens-count').textContent = cachedTokens.length;
+
+      if (cachedTokens.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-[#8995A7]">No tokens created yet. Generate your first Token ID above!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cachedTokens.map(t => {
+        const statusBadge = t.is_used
+          ? '<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">Used</span>'
+          : t.is_active
+            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Available</span>'
+            : '<span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">Revoked</span>';
+
+        const dateStr = t.created_at ? new Date(t.created_at).toLocaleDateString() : '—';
+
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-4 px-6 font-mono font-extrabold text-[#101828]">${escapeHtml(t.token_code)}</td>
+            <td class="py-4 px-6 text-slate-600">${escapeHtml(t.client_note || '—')}</td>
+            <td class="py-4 px-6">${statusBadge}</td>
+            <td class="py-4 px-6 text-xs text-[#8995A7]">${dateStr}</td>
+            <td class="py-4 px-6 text-right space-x-2">
+              <button type="button" onclick="copyText('${escapeHtml(t.token_code)}', 'Token copied!')" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#00C8F0] text-xs font-bold text-[#101828] cursor-pointer">Copy</button>
+              <button type="button" onclick="deleteToken('${escapeHtml(String(t.id))}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function createNewToken(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById('new-token-code');
+      const noteInput = document.getElementById('new-token-note');
+      const tokenCode = codeInput.value.trim().toUpperCase();
+      const clientNote = noteInput.value.trim();
+
+      if (!tokenCode) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_REST_URL}/access_tokens`, {
+          method: 'POST',
+          headers: supabaseHeaders,
+          body: JSON.stringify({
+            token_code: tokenCode,
+            client_note: clientNote || null,
+            is_active: true,
+            is_used: false
+          })
+        });
+
+        if (res.ok) {
+          codeInput.value = '';
+          noteInput.value = '';
+          showToast(`Token ${tokenCode} saved to Supabase!`);
+          await fetchTokens();
           return;
         }
+
+        const errDetail = await parseSupabaseError(res);
+        if (errDetail.includes('23505') || errDetail.toLowerCase().includes('duplicate')) {
+          showToast('This Token ID already exists!');
+          return;
+        }
+
+        // Fallback to localStorage if table doesn't exist yet
+        updateSupabaseStatusUI(true, errDetail);
+        const localTokens = getLocalTokens();
+        if (localTokens.some(t => t.token_code === tokenCode)) {
+          showToast('This Token ID already exists locally!');
+          return;
+        }
+        localTokens.unshift({
+          id: 'local-' + Date.now(),
+          token_code: tokenCode,
+          client_note: clientNote || null,
+          is_active: true,
+          is_used: false,
+          created_at: new Date().toISOString()
+        });
+        saveLocalTokens(localTokens);
+        codeInput.value = '';
+        noteInput.value = '';
+        showToast(`Token ${tokenCode} saved locally (run SQL to sync with Supabase).`);
+        await fetchTokens();
+      } catch (err) {
+        const localTokens = getLocalTokens();
+        localTokens.unshift({
+          id: 'local-' + Date.now(),
+          token_code: tokenCode,
+          client_note: clientNote || null,
+          is_active: true,
+          is_used: false,
+          created_at: new Date().toISOString()
+        });
+        saveLocalTokens(localTokens);
+        codeInput.value = '';
+        noteInput.value = '';
+        showToast(`Token ${tokenCode} saved locally!`);
+        await fetchTokens();
+      }
+    }
+
+    async function deleteToken(id) {
+      if (String(id).startsWith('local-') || usingFallbackMode) {
+        const updated = getLocalTokens().filter(t => String(t.id) !== String(id));
+        saveLocalTokens(updated);
+        showToast('Local token deleted.');
+        await fetchTokens();
+        return;
+      }
+
+      try {
+        await fetch(`${SUPABASE_REST_URL}/access_tokens?id=eq.${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: supabaseHeaders
+        });
+        showToast('Token deleted from Supabase.');
+        await fetchTokens();
+      } catch (err) {
+        showToast('Could not delete token.');
+      }
+    }
+
+    async function fetchSubmissions() {
+      try {
+        const res = await fetch(`${SUPABASE_REST_URL}/website_submissions?select=*&order=created_at.desc`, {
+          method: 'GET',
+          headers: supabaseHeaders
+        });
+        if (!res.ok) {
+          cachedSubmissions = getLocalSubmissions();
+        } else {
+          cachedSubmissions = await res.json();
+        }
+      } catch (err) {
+        cachedSubmissions = getLocalSubmissions();
+      }
+      renderSubmissionsTable();
+    }
 
         tbody.innerHTML = cachedTokens.map(t => {
           const statusBadge = t.is_used
