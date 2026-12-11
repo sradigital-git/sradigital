@@ -2096,14 +2096,14 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
   <!-- =====================================================================
        FULL-PAGE REFERENCE WEBSITE VIEWER (Opens entire 11-section webpage)
   ====================================================================== -->
-  <div id="reference-website-viewer" class="fixed inset-0 z-50 hidden flex-col bg-slate-950">
+  <div id="reference-website-viewer" class="fixed inset-0 z-50 hidden flex-col bg-slate-950" style="height:100dvh">
     <!-- Top SRA Digital Preview Control Bar -->
-    <div class="shrink-0 bg-[#101828] text-white border-b border-slate-800 px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+    <div class="shrink-0 bg-[#101828] text-white border-b border-slate-800 px-3 sm:px-6 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:gap-3 shadow-xl">
       <div class="flex items-center gap-3">
         <button
           type="button"
           onclick="closeReferenceThemePreview()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
+          class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 min-h-[40px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
           <span>←</span>
           <span>Back to SRA Digital</span>
         </button>
@@ -2115,7 +2115,7 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
       </div>
 
       <!-- Quick Theme Switcher Pills inside Viewer -->
-      <div id="viewer-theme-switcher" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
+      <div id="viewer-theme-switcher" class="order-last w-full sm:order-none sm:w-auto flex items-center gap-1.5 overflow-x-auto max-w-full py-1 [scrollbar-width:none]">
         <!-- Populated dynamically -->
       </div>
 
@@ -2123,14 +2123,14 @@ ON CONFLICT (token_code) DO NOTHING;</pre>
         <button
           type="button"
           onclick="closeReferenceThemePreview(); openTokenModal();"
-          class="px-4 py-2 rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs sm:text-sm font-extrabold shadow-cyan-glow transition-all cursor-pointer">
+          class="px-3 sm:px-4 py-2 min-h-[40px] rounded-full bg-[#00C8F0] hover:bg-[#00B2D6] text-[#101828] text-xs sm:text-sm font-extrabold shadow-cyan-glow transition-all cursor-pointer">
           Order This Theme →
         </button>
       </div>
     </div>
 
     <!-- Full-Screen Responsive Webpage Frame -->
-    <div class="flex-1 w-full h-full bg-white overflow-hidden">
+    <div class="flex-1 min-h-0 w-full bg-white overflow-hidden">
       <iframe
         id="reference-website-iframe"
         title="SRA Digital Portfolio Theme Live Preview"
@@ -4633,7 +4633,7 @@ buildPortfolioForm();
           <button
             type="button"
             onclick="openReferenceThemePreview('${t.id}')"
-            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            class="shrink-0 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               active
                 ? 'bg-[#00C8F0] text-[#101828] shadow-sm'
                 : 'bg-[#1D2939] text-slate-300 hover:text-white hover:bg-slate-700'
