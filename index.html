@@ -2915,7 +2915,7 @@ const PF_TITLES=['Student','Software & Web Developer','UI/UX & Graphic Designer'
 // [key, label, type or options ('bio'/'desc'/'line' get a "Write it for me" button), level (R required, r recommended, g good to have), placeholder]
 const PF_PAGES=[
 {id:'Basics',title:'Your basics',note:'Only the required details. You can change everything later.',photo:true,preview:'home',fields:[
- ['name','Full name','text','R'],['title','Title',{combo:PF_TITLES},'R','Pick one below, or type your own'],['email','Email','email','R'],['phone','Phone','tel','R']]},
+ ['name','Full name','text','R'],['title','Title',{combo:PF_TITLES},'R','Pick one below, or type your own'],['email','Email','email','O'],['phone','Phone','tel','O']]},
 {id:'Education',note:'Choose School, College or University first. Add your latest first.',repeat:'education',fields:[
  ['level','Level','level','r'],
  ['school','School name','text','r'],['degree','Class / group','text','r'],
@@ -2944,7 +2944,7 @@ const PF_PAGES=[
  ['cv','CV link (Google Drive etc.)','url','r'],['domain','Domain you already own','text','g'],['features','Special requests','textarea','g']]}
 ];
 
-const PF_LEVEL = { R: 'Required', r: 'Recommended, optional', g: 'Good to have, optional' };
+const PF_LEVEL = { O: 'Required: email or phone (one is enough)', R: 'Required', r: 'Recommended, optional', g: 'Good to have, optional' };
 const pfForm = document.getElementById('portfolio-intake-form');
 const pfQ = (s, root = pfForm) => root.querySelector(s);
 const pfEl = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -3064,7 +3064,7 @@ function pfCombo([k, label, type, level, ph]) {
   type.combo.forEach(t => row.append(pfEl('button', { type: 'button', className: 'pf-chip', textContent: t, onclick: () => {
     input.value = t; input.dispatchEvent(new Event('input', { bubbles: true })); }})));
   input.addEventListener('input', sync); sync();
-  return pfEl('div', {}, pfEl('label', {}, label, pfEl('small', { textContent: PF_LEVEL[level], className: level === 'R' ? 'req' : '' }), input), row);
+  return pfEl('div', {}, pfEl('label', {}, label, pfEl('small', { textContent: PF_LEVEL[level], className: level === 'R' || level === 'O' ? 'req' : '' }), input), row);
 }
 
 // Tap-to-select list with a box for typing your own. The chosen items are kept in one hidden field, comma separated.
@@ -3196,7 +3196,7 @@ function pfField([k, label, type, level, ph], get, scope) {
   else if (['textarea', 'bio', 'desc'].includes(type)) input = pfEl('textarea', { rows: 3 });
   else input = pfEl('input', { type: type === 'line' ? 'text' : type });
   input.dataset.k = k; input.required = level === 'R'; if (ph) input.placeholder = ph;
-  const wrap = pfEl('div', {}, pfEl('label', {}, label, pfEl('small', { textContent: PF_LEVEL[level], className: level === 'R' ? 'req' : '' }), input));
+  const wrap = pfEl('div', {}, pfEl('label', {}, label, pfEl('small', { textContent: PF_LEVEL[level], className: level === 'R' || level === 'O' ? 'req' : '' }), input));
   if (['bio', 'desc', 'line'].includes(type)) wrap.append(...pfAiButton(input, k, scope, get));
   return wrap;
 }
@@ -3302,7 +3302,8 @@ function pfRender(dir = 1) {
   document.getElementById('submit-portfolio-btn').hidden = wizard;
   document.getElementById('pf-nav').hidden = document.getElementById('pf-picker').hidden === false;
   if (!wizard) {
-    const miss = [['name', 'full name'], ['title', 'title'], ['email', 'email'], ['phone', 'phone']].filter(([k]) => !pfVal(k)).map(x => x[1]);
+    const miss = [['name', 'full name'], ['title', 'title']].filter(([k]) => !pfVal(k)).map(x => x[1]);
+    if (!pfVal('email') && !pfVal('phone')) miss.push('email or phone');
     if (!pfQ('.pf-portrait img').getAttribute('src')) miss.push('photo');
     pfQ('#pf-review span').innerHTML = '<b>All steps done.</b> This is your complete form. Check it, change anything you like, then submit.' +
       (miss.length ? ` <b>Still needed: ${miss.join(', ')}.</b>` : '');
@@ -3329,6 +3330,10 @@ function pfScrollTop() {
 
 function pfValidateStep(sec) {
   for (const i of sec.querySelectorAll('[data-k]')) if (!i.checkValidity()) { i.reportValidity(); return false; }
+  const em = sec.querySelector('[data-k="email"]'), ph = sec.querySelector('[data-k="phone"]');
+  if (em && ph && !em.value.trim() && !ph.value.trim()) {
+    em.focus(); alert('Please enter your email or your phone number. One is enough.'); return false;
+  }
   if (sec.querySelector('.pf-portrait') && !pfQ('img', sec.querySelector('.pf-portrait')).getAttribute('src')) {
     alert('Please upload your photo.'); return false;
   }
@@ -3524,6 +3529,7 @@ async function submitPortfolioForm(event) {
   document.getElementById('portfolio-error-box').hidden = true;
   const payload = collectPortfolioOrder();
   if (!payload.business_name) return showPortfolioError('Please enter your full name.');
+  if (!payload.business_email && !payload.business_phone) return showPortfolioError('Please enter your email or your phone number. One is enough.');
   if (!payload.logo_data) return showPortfolioError('Please upload your photo.');
 
   const btn = document.getElementById('submit-portfolio-btn'), label = btn.querySelector('span');
